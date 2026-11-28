@@ -25,8 +25,8 @@ for(const [page,lang] of [[home,'ka'],[englishHome,'en']]){
  assert((page.match(/class="home-article-media"/g)||[]).length===3,'Three editorial insight images required');
  assert(page.includes('class="founder-credentials"')&&page.includes('class="dlg-home-firm-copy"')&&page.includes('class="dlg-home-founder-card"'),'Firm and founder must be clearly distinguished');
  assert(page.includes('class="dlg-expertise-grid"')&&!page.includes('class="dlg-practice-stage"')&&page.includes('class="hero-content"')&&!page.includes('class="dlg-hero-foot"'),'Signature hero and editorial expertise grid required');
- assert(page.includes('/dlg-atlas.css?v=20261127-preferred-finish-v4')&&page.includes('/dlg-legal-experience.css?v=20261128-discovery6')&&page.includes('/dlg-legal-experience.js?v=20261128-discovery6'),'Preferred identity and interactive assets required');
- assert(page.includes('id="dlg-legal-finder"')&&page.includes('id="dlg-finder-title"')&&page.includes('class="dlg-brand-legal"')&&(page.match(/class="dlg-finder-result"/g)||[]).length===25,'Bilingual local legal finder and explicit law-firm identity required');
+ assert(page.includes('/dlg-atlas.css?v=20261127-preferred-finish-v4')&&page.includes('/dlg-legal-experience.css?v=20261128-assessment7')&&page.includes('/dlg-legal-experience.js?v=20261128-discovery6'),'Preferred identity and interactive assets required');
+ assert(page.includes('id="dlg-legal-finder"')&&page.includes('id="dlg-finder-title"')&&page.includes('class="dlg-brand-legal"')&&(page.match(/class="dlg-finder-result"/g)||[]).length===26,'Bilingual local legal finder and explicit law-firm identity required');
  assert(page.includes('dlg-home-firm-principles')&&page.includes('/dlg-polish.css?v=20261127-v1')&&page.includes('/dlg-polish.js?v=20261127-v1'),'Shared polish layer and firm approach missing');
  assert(page.includes('class="hero-photo"')&&page.includes('src="/assets/editorial/human-machine.webp"')&&page.includes('human-machine-small.webp 640w')&&page.includes('fetchpriority="high"'),'Responsive human and technology hero artwork required');
  assert(page.includes(lang==='ka'?'სპეციალიზებული იურიდიული ფირმა':'SPECIALIST LAW FIRM'),'Specialist positioning must be rendered');
@@ -199,7 +199,7 @@ assert(missingFragments.length===0,'Broken local fragments: '+missingFragments.s
 new vm.Script(file('dlg-legal-experience.js'),{filename:'dlg-legal-experience.js'});total++;
 for(const [page,prefix] of [[home,''],[englishHome,'/en'],[directory,''],[directoryEn,'/en']]){
  assert(page.includes('id="dlg-legal-finder"')&&page.includes('id="dlg-finder-title"')&&page.includes('href="'+prefix+'/services/virtual-assets/"'),'Search must include the real bilingual VASP route');
- assert((page.match(/class="dlg-finder-result"/g)||[]).length===25,'Search index must contain 25 catalogue entries');
+ assert((page.match(/class="dlg-finder-result"/g)||[]).length===26,'Search index must contain 26 catalogue entries');
 }
 console.log('DLG public site smoke checks passed: '+total+' checks across '+publicHtml.length+' public HTML pages.');
 
@@ -286,3 +286,17 @@ for(const prefix of ['','en/']){
 }
 assert(file('dlg-legal-experience.js').includes('[data-dlg-advisory-toggle]'),'Disclosure interaction missing');
 console.log('Advisory discovery and editorial service checks passed; '+total+' total assertions.');
+
+for(const prefix of ['','en/']){
+ const root=prefix?'/en':'',url=root+'/advisory/legal-ai-transformation-assessment/',landing=file(prefix+'index.html'),directory=file(prefix+'advisory/index.html'),page=file(prefix+'advisory/legal-ai-transformation-assessment/index.html'),contact=file(prefix+'contact/index.html'),consult=file(prefix+'contact/consultation/index.html');
+ assert(landing.includes('class="dlg-transformation-feature"')&&landing.indexOf('class="dlg-transformation-feature"')<landing.indexOf('class="dlg-advisory-options"'),'Transformation assessment must precede implementation services');
+ assert(directory.includes('class="dlg-transformation-feature"')&&directory.indexOf('class="dlg-transformation-feature"')<directory.indexOf('class="dlg-advisory-grid"'),'Directory assessment must precede four service cards');
+ for(const source of [landing,directory])assert(source.includes('class="dlg-advisory-nav-assessment" href="'+url+'"')&&source.includes('href="'+url+'"'),'Direct transformation assessment route missing');
+ assert(page.includes('class="deliverable-card dlg-advisory-detail"')&&page.includes('"@type":"Service"'),'Assessment professional service and deliverables missing');
+ assert(page.includes('href="'+root+'/contact/?area=legal-ai-transformation-assessment"')&&contact.includes('value="legal-ai-transformation-assessment"')&&consult.includes('value="legal-ai-transformation-assessment"'),'Assessment enquiry and meeting options missing');
+ assert(file('sitemap.xml').includes(url),'Assessment not indexed in sitemap');
+ assert(!/dlg-advisory-price|₾|\bGEL\s*[\d,]+/i.test(page),'Unapproved public price');
+ assert(page.includes(prefix?'separate paid advisory engagement':'დამოუკიდებელი ფასიანი საკონსულტაციო მომსახურება'),'Paid engagement boundary missing');
+ assert(landing.includes('href="'+root+'/advisory/assessment/"'),'Free AI questionnaire must remain separate');
+}
+console.log('Integrated transformation assessment, SEO, enquiry and separation checks passed; '+total+' total assertions.');

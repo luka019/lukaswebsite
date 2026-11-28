@@ -304,6 +304,62 @@ export const advisoryPackages = [
       "ka": "შეფასება ეფუძნება შეთანხმებულ ფარგლებს, საქმიანობის სპეციფიკასა და მოწოდებულ ინფორმაციას. ის არ გულისხმობს სერტიფიცირებას, დამოუკიდებელ ტექნიკურ აუდიტს ან კანონმდებლობასთან სრული შესაბამისობის გარანტიას. უცხო ქვეყნის სამართლისა და ტექნიკური ექსპერტიზის საკითხებზე საჭიროების შემთხვევაში ცალკე ვთანხმდებით.",
       "en": "The assessment is limited to the agreed scope, business context and information supplied. It is not certification, an independent technical audit or a guarantee of full legal compliance. Advice on foreign law and technical expertise are agreed separately where needed."
     }
+  },
+  {
+    "id": "legal-ai-transformation-assessment",
+    "code": "00",
+    "name": {
+      "ka": "იურიდიული პროცესებისა და ტექნოლოგიების გამოყენების შეფასება",
+      "en": "Legal & AI Transformation Assessment"
+    },
+    "intro": {
+      "ka": "ვაფასებთ კომპანიის იურიდიულ პროცესებს, ხელშეკრულებების მართვასა და ტექნოლოგიების გამოყენების პრაქტიკას. ვავლენთ გაუმჯობესების შესაძლებლობებს, სამართლებრივ რისკებსა და ავტომატიზაციის პრიორიტეტებს, რათა დანერგვამდე მკაფიოდ განსაზღვროთ საჭირო ცვლილებები.",
+      "en": "We assess your legal operations, contract management and use of technology. We identify improvement opportunities, legal risks and automation priorities so that you can make informed decisions before implementation."
+    },
+    "timing": {
+      "ka": "საორიენტაციო ვადა: 5–10 სამუშაო დღე",
+      "en": "Indicative timeline: 5–10 working days"
+    },
+    "scope": {
+      "ka": [
+        "იურიდიული პროცესების შესწავლა: პასუხისმგებელ პირებთან გასაუბრება, სამუშაოს ეტაპების, დოკუმენტებისა და არსებული შეფერხებების ანალიზი.",
+        "ხელშეკრულებების მართვის პრაქტიკის შეფასება: რეესტრი, შაბლონები, შეთანხმება, ხელმოწერა, ვალდებულებები და მოქმედების ვადები.",
+        "გაციფრულებისა და ავტომატიზაციის შესაძლებლობების გამოვლენა: დოკუმენტების მართვა, იურიდიული მოთხოვნები, დამტკიცების პროცედურები და განმეორებადი სამუშაო.",
+        "AI-ის გამოყენებასთან დაკავშირებული სამართლებრივი და ორგანიზაციული რისკების შეფასება, მათ შორის მონაცემთა დაცვა, კონფიდენციალურობა, მომწოდებლები და ადამიანის ზედამხედველობა.",
+        "არსებული შიდა პოლიტიკისა და კონტროლის მექანიზმების გადახედვა, საჭირო ცვლილებებისა და მათი პრიორიტეტების განსაზღვრა.",
+        "შესაბამისი ტექნოლოგიური გადაწყვეტების შედარება, არსებული მონაცემების საფუძველზე ხარჯებისა და მოსალოდნელი სარგებლის წინასწარი შეფასება და დანერგვის ეტაპების დაგეგმვა."
+      ],
+      "en": [
+        "Review legal operations through stakeholder interviews, workflow mapping, document review and identification of bottlenecks.",
+        "Assess contract management practices, including repositories, templates, approvals, signing, obligations and renewals.",
+        "Identify digitisation and automation opportunities across document management, legal intake, approvals and repetitive tasks.",
+        "Assess legal and organisational risks arising from AI use, including data protection, confidentiality, suppliers and human oversight.",
+        "Review existing internal policies and controls, identify gaps and prioritise remediation.",
+        "Compare suitable technology solutions, estimate indicative costs and benefits based on available information, and plan implementation."
+      ]
+    },
+    "outputs": {
+      "ka": [
+        "არსებული პროცესების, პრობლემებისა და გაუმჯობესების შესაძლებლობების ანალიზი.",
+        "სამართლებრივი, ორგანიზაციული და ტექნოლოგიური რისკების პრიორიტეტული ჩამონათვალი.",
+        "რეკომენდაციები ავტომატიზაციის, პლატფორმების შერჩევისა და შიდა პოლიტიკის გაუმჯობესებისთვის.",
+        "ხარჯებისა და მოსალოდნელი სარგებლის წინასწარი შეფასება, მკაფიო დაშვებებითა და შეზღუდვებით.",
+        "დანერგვის ეტაპობრივი სამოქმედო გეგმა, პრიორიტეტები და პასუხისმგებლობების განაწილების რეკომენდაციები.",
+        "ხელმძღვანელობისთვის განკუთვნილი წერილობითი ანგარიში და შედეგების განხილვა."
+      ],
+      "en": [
+        "Analysis of current processes, bottlenecks and improvement opportunities.",
+        "Prioritised register of legal, organisational and technology-related risks.",
+        "Recommendations for automation, platform selection and improvements to internal policies.",
+        "Indicative costs and benefits, with explicit assumptions and limitations.",
+        "Phased implementation roadmap, priorities and recommended allocation of responsibilities.",
+        "Written management report and discussion of findings."
+      ]
+    },
+    "boundary": {
+      "ka": "ეს არის დამოუკიდებელი ფასიანი საკონსულტაციო მომსახურება. ვადა და ანაზღაურება დამოკიდებულია პროცესების რაოდენობაზე, სამუშაოს შეთანხმებულ მოცულობასა და საჭირო ინფორმაციის ხელმისაწვდომობაზე. ტექნიკური დანერგვა, პროგრამული ლიცენზიები, დამოუკიდებელი ტექნიკური აუდიტი და სერტიფიცირება ამ მომსახურებაში არ შედის. შეფასება არ გულისხმობს შესაბამისობის გარანტიას. რეკომენდებული ცვლილებების განხორციელება შესაძლებელია ცალკე შეთანხმებით; შეფასების შემდეგ დამატებითი მომსახურების შეძენა სავალდებულო არ არის.",
+      "en": "This is a separate paid advisory engagement. Timing and fees depend on the number of processes, agreed scope and availability of information. Technical implementation, software licences, independent technical audits and certification are excluded. The assessment is not a guarantee of compliance. Implementation may be agreed separately; clients are not required to purchase further services."
+    }
   }
 ];
 const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
@@ -339,5 +395,14 @@ export const advisoryDiscovery = [
 ];
 export function advisoryNavigation(){
  const items=advisoryDiscovery.map(s=>`<a class="dlg-advisory-nav-item" href="/advisory/${s.id}/"><span>${bi('strong',s)}${bi('small',{ka:s.descKa,en:s.descEn})}</span><span aria-hidden="true">↗</span></a>`).join('');
- return `<div class="dlg-advisory-nav" data-dlg-advisory-nav><div class="dlg-advisory-nav-main"><a class="dlg-advisory-nav-root" href="/advisory/" data-site-link data-route="/advisory/">${bi('span',{ka:'AI და ტექნოლოგიები',en:'AI & technology'})}</a><button class="dlg-advisory-nav-toggle" type="button" hidden data-dlg-advisory-toggle aria-expanded="false" aria-controls="dlg-advisory-nav-panel" aria-label="საკონსულტაციო მიმართულებების ნახვა" data-en-aria="Show advisory services"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button></div><div id="dlg-advisory-nav-panel" class="dlg-advisory-nav-panel" hidden>${bi('p',{ka:'საკონსულტაციო მომსახურება',en:'Specialist advisory services'},'dlg-advisory-nav-label')}${items}<a class="dlg-advisory-nav-all" href="/advisory/">${bi('span',{ka:'ყველა საკონსულტაციო მიმართულება',en:'All advisory services'})} <span aria-hidden="true">↗</span></a></div></div>`;
+ return `<div class="dlg-advisory-nav" data-dlg-advisory-nav><div class="dlg-advisory-nav-main"><a class="dlg-advisory-nav-root" href="/advisory/" data-site-link data-route="/advisory/">${bi('span',{ka:'AI და ტექნოლოგიები',en:'AI & technology'})}</a><button class="dlg-advisory-nav-toggle" type="button" hidden data-dlg-advisory-toggle aria-expanded="false" aria-controls="dlg-advisory-nav-panel" aria-label="საკონსულტაციო მიმართულებების ნახვა" data-en-aria="Show advisory services"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button></div><div id="dlg-advisory-nav-panel" class="dlg-advisory-nav-panel" hidden>${bi('p',{ka:'საკონსულტაციო მომსახურება',en:'Specialist advisory services'},'dlg-advisory-nav-label')}<a class="dlg-advisory-nav-assessment" href="/advisory/legal-ai-transformation-assessment/"><span>${bi('strong',{ka:'იურიდიული პროცესებისა და ტექნოლოგიების შეფასება',en:'Legal & AI Transformation Assessment'})}${bi('small',{ka:'საწყისი შეფასება და დანერგვის გეგმა',en:'Initial assessment and roadmap'})}</span><span aria-hidden="true">↗</span></a>${items}<a class="dlg-advisory-nav-all" href="/advisory/">${bi('span',{ka:'ყველა საკონსულტაციო მიმართულება',en:'All advisory services'})} <span aria-hidden="true">↗</span></a></div></div>`;
+}
+
+export function transformationAssessmentFeature(){
+ const featurePoints=[
+  {ka:'იურიდიული პროცესები და ხელშეკრულებების მართვა',en:'Legal workflows and contract management'},
+  {ka:'ავტომატიზაციის შესაძლებლობები და AI-ის რისკები',en:'Automation opportunities and AI risks'},
+  {ka:'რეკომენდაციები და დანერგვის სამოქმედო გეგმა',en:'Recommendations and implementation roadmap'}
+ ];
+ return `<div class="dlg-transformation-feature"><div class="dlg-transformation-main"><span class="dlg-transformation-kicker">${bi('span',{ka:'თანამშრომლობის საწყისი ეტაპი',en:'A starting point for your project'})}</span><h3>${bi('span',{"ka":"იურიდიული პროცესებისა და ტექნოლოგიების გამოყენების შეფასება","en":"Legal & AI Transformation Assessment"})}</h3>${bi('p',{ka:'თუ ჯერ არ იცით, რომელი სისტემის დანერგვა ან პროცესის გაუმჯობესება გჭირდებათ, დაიწყეთ კომპანიის არსებული მდგომარეობის შეფასებით.',en:'If you are not yet sure which systems to implement or workflows to improve, start by assessing your current operations.'})}<a class="dlg-transformation-cta" href="/advisory/legal-ai-transformation-assessment/">${bi('span',{ka:'გაეცანით შეფასების მომსახურებას',en:'Explore the assessment'})}<span aria-hidden="true">↗</span></a></div><div class="dlg-transformation-side"><svg viewBox="0 0 48 48" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="8" width="30" height="34" rx="2"/><path d="M18 5h12v7H18zM16 22l3 3 5-6m4 4h5M16 32l3 3 5-6m4 4h5"/></svg>${bi('strong',{ka:'შეფასების ძირითადი მიმართულებები',en:'Key areas of assessment'})}<ul>${featurePoints.map(p=>bi('li',p)).join('')}</ul>${bi('p',{ka:'ფასიანი კონსულტაცია · ვადა და ანაზღაურება შეთანხმებით',en:'Paid advisory engagement · Timing and fees agreed individually'},'dlg-transformation-note')}</div></div>`;
 }

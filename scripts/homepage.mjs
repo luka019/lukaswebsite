@@ -4,6 +4,7 @@ import {groupRoute} from './site-architecture.mjs';
 import {finderTrigger} from './legal-finder.mjs';
 import {internationalFeature} from './international.mjs';
 import {clientToolsUpdates,clientToolsHome} from './client-tools.mjs';
+import {transformationAssessmentFeature} from './advisory-content.mjs';
 
 const shortPractice = {
   "ai": [
@@ -72,6 +73,7 @@ function featuredAdvisory() {
       ${tr('კომპანიებს ვეხმარებით ტექნოლოგიების დანერგვაში, სამუშაო პროცესების გაუმჯობესებასა და სამართლებრივი მოთხოვნების შესრულებისთვის საჭირო წესების შემუშავებაში.','We help companies implement technology, improve workflows and establish controls to address legal requirements.','p','dlg-advisory-lead')}
       ${link('/advisory/','ყველა მიმართულება','All advisory services','dlg-advisory-all')}
     </div>
+    ${transformationAssessmentFeature()}
     <div class="dlg-advisory-options">
       ${offers.map(([url,ka,en,descKa,descEn,key],i)=>`<a class="dlg-commercial-offer" href="${url}"><div class="dlg-advisory-option-top"><svg class="dlg-advisory-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${expertiseIcons[key]}</svg><span class="dlg-advisory-index" aria-hidden="true">0${i+1}</span></div>${tr(ka,en,'h3')}${tr(descKa,descEn,'p')}<div class="dlg-advisory-benefit">${tr('სამუშაოს შედეგი','Deliverable','strong')}${tr(...advisoryOutcomes[key])}</div><span class="dlg-advisory-option-more">${tr('მომსახურების შესახებ','Explore service')}<span class="dlg-advisory-option-arrow" aria-hidden="true">↗</span></span></a>`).join('')}
     </div>

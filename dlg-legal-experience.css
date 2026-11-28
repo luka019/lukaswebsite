@@ -547,3 +547,29 @@ body:has(.masthead) #featured-advisory .dlg-advisory-layout{display:grid;grid-te
 #dlg-readiness-prompt .dlg-tool-cta:hover{background:#315f85}
 @media(max-width:600px){#dlg-readiness-prompt{right:9px;bottom:max(10px,env(safe-area-inset-bottom));max-width:320px;padding:13px 14px;max-height:min(420px,calc(100dvh - 24px))}#dlg-readiness-prompt h2{font-size:16px}#dlg-readiness-prompt .dlg-prompt-service{min-height:40px}}
 @media(prefers-reduced-motion:reduce){.dlg-advisory-nav-toggle svg,#featured-advisory .dlg-commercial-offer,#dlg-readiness-prompt{transition:none!important;animation:none!important}}
+
+/* A project assessment precedes the four delivery services. */
+.dlg-transformation-feature{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);align-items:stretch;gap:clamp(18px,3vw,38px);padding:clamp(22px,3vw,36px);background:#153347;border-left:3px solid #b49a73;color:#fff;min-width:0;margin:0 0 6px}
+.digital-site .dlg-advisory-directory .dlg-transformation-feature{margin:0 0 22px}
+.dlg-transformation-main,.dlg-transformation-side{min-width:0}
+.dlg-transformation-kicker{display:block;color:#e5d1ae;font-size:11px;font-weight:650;line-height:1.6;margin-bottom:9px}
+.dlg-transformation-feature .dlg-transformation-main h3,.dlg-transformation-feature .dlg-transformation-main h3 span{font-size:clamp(19px,2vw,26px);line-height:1.5;font-weight:600;color:#fff;margin:0}
+.dlg-transformation-main>p{color:#e0ebf1;font-size:14px;line-height:1.8;max-width:66ch;margin:12px 0 17px}
+.dlg-transformation-feature .dlg-transformation-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:15px;min-height:44px;padding:10px 15px;background:#fff;border:1px solid #fff;color:#153347!important;font-size:13px;font-weight:650;line-height:1.6;text-decoration:none}
+.dlg-transformation-feature .dlg-transformation-cta span{color:inherit!important}
+.dlg-transformation-feature .dlg-transformation-cta:hover{background:#e4edf2;border-color:#e4edf2}
+.dlg-transformation-feature .dlg-transformation-cta:focus-visible{outline:2px solid #e5d1ae;outline-offset:3px}
+.dlg-transformation-side{border-left:1px solid #ffffff40;padding:5px 0 5px clamp(15px,2vw,25px);display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+.dlg-transformation-side svg{color:#d9c7a5;width:33px;height:33px}
+.dlg-transformation-side>strong{color:#fff;font-size:13px;font-weight:650;line-height:1.6}
+.dlg-transformation-side ul{display:grid;gap:7px;list-style:none;margin:0;padding:0;color:#e0ebf1}
+.dlg-transformation-side li{position:relative;padding-left:13px;font-size:12px;line-height:1.65;color:#e0ebf1}
+.dlg-transformation-side li::before{content:'';position:absolute;width:4px;height:4px;background:#d9c7a5;left:0;top:.65em}
+.dlg-transformation-note{font-size:11px;color:#d9c7a5;line-height:1.65;margin:4px 0 0}
+.dlg-advisory-nav-panel .dlg-advisory-nav-assessment{display:grid;grid-template-columns:minmax(0,1fr) 15px;gap:10px;align-items:start;padding:11px;background:#eef3f5;border-left:2px solid #b49a73;text-decoration:none;color:#19384c!important;white-space:normal}
+.dlg-advisory-nav-assessment>span:first-child{display:grid;gap:3px}
+.dlg-advisory-nav-assessment strong{font-size:12px;color:#19384c!important;line-height:1.5}
+.dlg-advisory-nav-assessment small{font-size:11px;color:#506473!important;line-height:1.5}
+.dlg-advisory-nav-assessment:hover{background:#e2ebf0}
+@media(max-width:760px){.dlg-transformation-feature{grid-template-columns:minmax(0,1fr);gap:18px;padding:20px}.dlg-transformation-side{border-left:0;border-top:1px solid #ffffff40;padding:16px 0 0}.dlg-transformation-side svg{display:none}.dlg-transformation-main>p{font-size:13px}}
+@media(max-width:380px){.dlg-transformation-feature{padding:15px}.dlg-transformation-feature .dlg-transformation-cta{font-size:12px;padding-inline:11px}}
