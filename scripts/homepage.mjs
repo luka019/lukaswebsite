@@ -124,7 +124,7 @@ function about(){
     ${tr('ტექნოლოგიური და კომერციული სამართლის იურისტი','Technology and commercial lawyer','p','founder-role')}
     ${tr('ჩემი პროფესიული საქმიანობა აერთიანებს იურიდიულ პრაქტიკას, ხელოვნური ინტელექტის რეგულირების კვლევასა და სამართლის ტექნოლოგიების განვითარებას.','My professional work combines legal practice, research into AI regulation and the development of legal technology.','p','dlg-founder-statement')}
     <div class="founder-credentials">
-     <div class="dlg-founder-fact"><strong>BDO Georgia</strong>${tr('კომერციული და კორპორაციული სამართლის პრაქტიკა','Commercial and corporate law practice','p')}</div>
+     <div class="dlg-founder-fact"><strong>${tr('7 წელი','7 years')}</strong>${tr('იურიდიული გამოცდილება კერძო და საჯარო სექტორში, მათ შორის BDO Georgia-ში','Legal experience in the private and public sectors, including BDO Georgia','p')}</div>
      <div class="dlg-founder-fact"><strong>Queen Mary University of London</strong>${tr('ტექნოლოგიების, მედიისა და ტელეკომუნიკაციების სამართლის მაგისტრი','LLM in Technology, Media and Telecommunications Law','p')}</div>
      <div class="dlg-founder-fact"><strong>IAPP</strong>${tr('დასრულებული AI Governance Professional (AIGP) სასწავლო პროგრამა','Completed AI Governance Professional (AIGP) training','p')}</div>
     </div>
