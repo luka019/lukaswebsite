@@ -235,3 +235,67 @@ body:has(.masthead) .foot a:hover,body.resource-page .site-footer a:hover{color:
  .dlg-detail-action{padding:18px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body:has(.masthead) #main *,body.resource-page .digital-site *{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Stable contextual photography for bilingual detail pages. */
+.dlg-detail-hero[data-photo="technology"]{--dl-detail-photo:url('/assets/sectors/technology.jpg')}
+.dlg-detail-hero[data-photo="financial-services"]{--dl-detail-photo:url('/assets/sectors/financial-services.jpg')}
+.dlg-detail-hero[data-photo="commerce"]{--dl-detail-photo:url('/assets/sectors/commerce.jpg')}
+.dlg-detail-hero[data-photo="startups-investors"]{--dl-detail-photo:url('/assets/sectors/startups-investors.jpg')}
+.dlg-detail-hero[data-photo="international"]{--dl-detail-photo:url('/assets/sectors/international.jpg')}
+.dlg-detail-hero[data-photo="legal-teams"]{--dl-detail-photo:url('/assets/sectors/legal-teams.jpg')}
+/* Reading hierarchy: less copy per card, generous whitespace, one dominant action. */
+body:has(.masthead) #main>.section .section-head{align-items:flex-start;gap:18px}
+body:has(.masthead) #main>.section .section-head .eyebrow{margin:0 0 8px}
+body:has(.masthead) #main>.section .section-head h2{max-width:30ch}
+body:has(.masthead) #expertise .section-head{display:block;text-align:center}
+body:has(.masthead) #expertise .section-head h2{margin-inline:auto}
+body:has(.masthead) #expertise .dlg-practice-head-actions{display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;margin-top:20px}
+body:has(.masthead) #about.dlg-firm-story .dlg-home-firm-copy h2{max-width:19ch;font-size:clamp(29px,2.9vw,42px);line-height:1.35!important}
+body:has(.masthead) #about.dlg-firm-story .dlg-home-firm-copy .dlg-editorial-firm-lead{font-size:16px;line-height:1.85;max-width:48ch;margin-bottom:14px}
+body:has(.masthead) #about.dlg-firm-story .dlg-home-firm-copy .dlg-editorial-firm-body{font-size:14px;line-height:1.8;max-width:53ch;margin-bottom:24px}
+body:has(.masthead) #about.dlg-firm-story .dlg-home-firm-principles{display:flex;flex-direction:column;gap:0;margin-bottom:23px}
+body:has(.masthead) #about.dlg-firm-story .dlg-home-firm-principles a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border:0;border-bottom:1px solid var(--dl-line);background:none;font-size:13px;text-align:left}
+body:has(.masthead) #about.dlg-firm-story .dlg-home-firm-principles a strong{font-weight:600;line-height:1.65}
+body:has(.masthead) #featured-advisory .dlg-advisory-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+body:has(.masthead) #featured-advisory .dlg-advisory-intro{display:block;max-width:700px}
+body:has(.masthead) #featured-advisory .dlg-advisory-intro h2{max-width:26ch;line-height:1.35!important;margin-bottom:13px}
+body:has(.masthead) #featured-advisory .dlg-advisory-intro .dlg-advisory-lead{max-width:60ch;font-size:15px;line-height:1.8;margin-bottom:16px}
+body:has(.masthead) #featured-advisory .dlg-advisory-all{color:#fff!important;display:inline-flex;gap:12px;align-items:center}
+body:has(.masthead) #featured-advisory .dlg-advisory-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;width:100%}
+body:has(.masthead) #featured-advisory .dlg-advisory-options .dlg-commercial-offer:nth-child(n){min-height:215px;display:flex;flex-direction:column;gap:13px;padding:23px}
+body:has(.masthead) #featured-advisory .dlg-commercial-offer h3{font-size:16px;line-height:1.55!important;margin:0;min-height:0}
+body:has(.masthead) #featured-advisory .dlg-commercial-offer .dlg-advisory-icon{width:29px;height:29px;color:var(--dl-blue);flex:none}
+body:has(.masthead) #featured-advisory .dlg-commercial-offer .dlg-advisory-index{display:none}
+body:has(.masthead) #featured-advisory .dlg-commercial-offer .dlg-advisory-benefit{display:block;background:none;border:0;padding:0;margin:0;font-size:13px;line-height:1.75;color:var(--dl-text);min-height:0}
+body:has(.masthead) #featured-advisory .dlg-commercial-offer .dlg-advisory-benefit span{color:var(--dl-text)!important}
+body:has(.masthead) #featured-advisory .dlg-commercial-offer .dlg-advisory-option-more{margin-top:auto;border-top:1px solid var(--dl-line);padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--dl-blue);font-size:12px}
+body:has(.masthead) #featured-advisory .dlg-transformation-feature{grid-column:1/-1;width:100%;min-width:0;gap:22px;border-radius:8px}
+body:has(.masthead) #featured-advisory .dlg-transformation-main h3{font-size:clamp(19px,2.1vw,27px);line-height:1.45!important;margin:0 0 12px}
+body:has(.masthead) #featured-advisory .dlg-assessment-inline{grid-column:1/-1;width:100%;border-radius:6px}
+body:has(.masthead) #founder .founder-credentials{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+body:has(.masthead) #founder .dlg-founder-fact p{max-width:24ch;font-size:12px;line-height:1.7}
+body:has(.masthead) #founder .dlg-founder-statement{max-width:54ch;margin-bottom:25px}
+body:has(.masthead) #founder .dlg-home-founder-copy h3{font-size:clamp(27px,3vw,39px)}
+body.resource-page .digital-site .dlg-detail-article{max-width:100%;overflow-wrap:break-word}
+body.resource-page .digital-site .dlg-detail-article>p,body.resource-page .digital-site .dlg-detail-article>ul{max-width:66ch;margin-bottom:18px}
+body.resource-page .digital-site .dlg-detail-article .digital-list li{max-width:62ch;padding-block:2px}
+body.resource-page .digital-site .dlg-detail-article .digital-heading:not(:first-child){margin-top:30px;padding-top:25px}
+body.resource-page .digital-site .dlg-detail-article .digital-heading h2{max-width:28ch}
+body.resource-page .digital-site .dlg-firm-principles{gap:20px}
+body.resource-page .digital-site .dlg-firm-principles article{padding:25px;border:1px solid var(--dl-line);border-radius:var(--dl-radius);background:white;min-width:0}
+body.resource-page .digital-site .dlg-firm-principles article h3{font-size:17px;line-height:1.5;margin:11px 0}
+body.resource-page .digital-site .dlg-firm-principles article p{font-size:14px;line-height:1.75;color:var(--dl-text)}
+@media(max-width:1020px){body:has(.masthead) #featured-advisory .dlg-advisory-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ body:has(.masthead) #main>.section .section-head h2{max-width:100%}
+ body:has(.masthead) #about.dlg-firm-story .dlg-home-firm-copy h2{font-size:28px}
+ body:has(.masthead) #about.dlg-firm-story .dlg-home-firm-copy .dlg-editorial-firm-lead{font-size:15px}
+ body:has(.masthead) #featured-advisory .dlg-advisory-layout{gap:19px}
+ body:has(.masthead) #founder .founder-credentials{grid-template-columns:1fr;gap:0}
+ body:has(.masthead) #founder .dlg-founder-fact p{max-width:none}
+}
+@media(max-width:550px){
+ body:has(.masthead) #featured-advisory .dlg-advisory-options{grid-template-columns:1fr;gap:11px}
+ body:has(.masthead) #featured-advisory .dlg-advisory-options .dlg-commercial-offer:nth-child(n){min-height:0;padding:20px;gap:11px}
+ body:has(.masthead) #expertise .dlg-practice-head-actions{justify-content:flex-start}
+}
