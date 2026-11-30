@@ -573,3 +573,98 @@ body:has(.masthead) #featured-advisory .dlg-advisory-layout{display:grid;grid-te
 .dlg-advisory-nav-assessment:hover{background:#e2ebf0}
 @media(max-width:760px){.dlg-transformation-feature{grid-template-columns:minmax(0,1fr);gap:18px;padding:20px}.dlg-transformation-side{border-left:0;border-top:1px solid #ffffff40;padding:16px 0 0}.dlg-transformation-side svg{display:none}.dlg-transformation-main>p{font-size:13px}}
 @media(max-width:380px){.dlg-transformation-feature{padding:15px}.dlg-transformation-feature .dlg-transformation-cta{font-size:12px;padding-inline:11px}}
+
+/* Boutique law firm refinement: restrained typography, clearer hierarchy and shared navigation. */
+body:has(.masthead) .masthead,body.resource-page .site-header.law-header{background:#fff;border-color:#d5dfe5;z-index:50}
+body:has(.masthead) .masthead .nav-inner,body.resource-page .site-header .law-header-inner{gap:clamp(12px,1.5vw,23px);min-height:72px}
+.dlg-practice-nav{position:relative;min-width:0;flex:none}
+.dlg-practice-nav .dlg-practice-nav-root{display:inline-flex;align-items:center;color:#18364d!important;font-size:.81rem;font-weight:600;text-decoration:none;white-space:nowrap;min-height:36px}
+.dlg-practice-nav-root[aria-current=page]{text-decoration:underline;text-underline-offset:6px}
+.dlg-practice-nav .dlg-advisory-nav-panel{width:min(330px,calc(100vw - 30px));padding:14px 17px}
+.dlg-practice-nav-panel[hidden]{display:none!important}
+.dlg-practice-nav-item,.dlg-practice-nav-secondary>a{display:grid!important;grid-template-columns:minmax(0,1fr) 15px;gap:12px;align-items:center;padding:10px 0!important;border-bottom:1px solid #d9e3e8;color:#19384c!important;text-decoration:none;white-space:normal!important;line-height:1.6;font-size:12px!important;min-height:42px}
+.dlg-practice-nav-item strong{color:#19384c!important;font-size:12px;font-weight:600;line-height:1.6}
+.dlg-practice-nav-secondary{margin-top:8px;background:#f1f5f7;padding:0 10px}
+.dlg-practice-nav-item:hover,.dlg-practice-nav-secondary>a:hover{background:#f1f5f7}
+.dlg-practice-nav :is(a,button):focus-visible{outline:2px solid #315f85;outline-offset:2px}
+.dlg-mobile-contact{display:none!important}
+body:has(.masthead) .masthead .nav a,body.resource-page .site-header .law-nav>a{font-weight:600}
+@media(min-width:1101px){body:has(.masthead) .masthead .nav,body.resource-page .site-header .law-nav{gap:clamp(8px,1vw,17px);overflow:visible}body:has(.masthead) .masthead .nav>a,body.resource-page .site-header .law-nav>a,.dlg-practice-nav .dlg-practice-nav-root,.dlg-advisory-nav .dlg-advisory-nav-root{font-size:clamp(.72rem,.86vw,.82rem)}}
+@media(max-width:1100px){
+ body:has(.masthead) .masthead .nav,body.resource-page .site-header .law-nav{display:none;position:absolute;inset:100% 0 auto;min-width:0;width:100%;max-height:calc(100dvh - 74px);overflow:auto;background:#fff;border-bottom:1px solid #c7d7e0;padding:12px clamp(18px,4vw,42px);box-shadow:0 10px 20px #17374e18}
+ body:has(.masthead) .masthead .nav.open,body.resource-page .site-header .law-nav.open{display:grid;gap:0;background:#fff}
+ body:has(.masthead) .masthead .nav>a,body.resource-page .site-header .law-nav>a{min-height:44px;padding:11px 0;border-bottom:1px solid #d8e2e8;white-space:normal}
+ body:has(.masthead) .masthead .menu-btn,body.resource-page .site-header .law-menu-toggle{display:inline-grid;place-items:center;min-height:44px;min-width:40px}
+ body:has(.masthead) .masthead .small-cta,body.resource-page .site-header .law-header-cta{display:none}
+ .dlg-mobile-contact{display:flex!important}
+ .dlg-practice-nav,.dlg-advisory-nav{width:100%;border-bottom:1px solid #d8e2e8}
+ .dlg-practice-nav .dlg-practice-nav-root,.dlg-advisory-nav .dlg-advisory-nav-root{min-height:44px;padding:0!important;color:#19384c!important;font-size:.86rem}
+ .dlg-practice-nav .dlg-advisory-nav-main,.dlg-advisory-nav .dlg-advisory-nav-main{justify-content:space-between}
+ .dlg-practice-nav .dlg-advisory-nav-toggle,.dlg-advisory-nav .dlg-advisory-nav-toggle{width:44px;min-height:44px;color:#19384c}
+ .dlg-practice-nav .dlg-advisory-nav-panel,.dlg-advisory-nav .dlg-advisory-nav-panel{position:static;width:100%;box-shadow:none;margin:0 0 7px;padding:10px 13px}
+}
+/* Professional credentials describe the founder, not the age of the firm. */
+.dlg-firm-trust{background:#f6f8f9;border-block:1px solid #d5dfe5}
+.dlg-firm-trust-grid{display:grid;grid-template-columns:minmax(0,1.45fr) repeat(3,minmax(0,1fr));align-items:stretch;gap:0;padding-block:20px}
+.dlg-firm-trust-grid>div,.dlg-firm-trust-grid>a{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0;gap:5px;padding:5px clamp(12px,2vw,28px);border-right:1px solid #cbd9e1;text-decoration:none}
+.dlg-firm-trust-grid>div{padding-left:0}
+.dlg-firm-trust-grid>a:last-child{border-right:0}
+.dlg-firm-trust-grid strong{color:#17374e;font-size:clamp(15px,1.5vw,20px);font-weight:650;line-height:1.45}
+.dlg-firm-trust-grid>div strong{font-size:clamp(13px,1.2vw,17px)}
+.dlg-firm-trust-grid p,.dlg-firm-trust-grid>a>span{font-size:11px;color:#526a7c;line-height:1.65;margin:0}
+.dlg-firm-trust-grid>a:hover strong{text-decoration:underline;text-underline-offset:4px}
+.dlg-section-description{font-size:13px;color:#536a7a;line-height:1.7;max-width:72ch;margin:8px 0 0}
+body:has(.masthead) .matter-nav{background:#fff;border-bottom:1px solid #e0e7eb;padding-block:8px}
+body:has(.masthead) .matter-nav .dlg-matter-intro{padding-block:4px}
+body:has(.masthead) .matter-nav .matter-link{min-height:44px;font-size:12px;padding-block:9px}
+body:has(.masthead) #expertise{background:#fff}
+body:has(.masthead) #expertise .dlg-expertise-grid{border-top:1px solid #cbd8df}
+body:has(.masthead) #expertise .dlg-expertise-grid .practice-card{min-height:160px;gap:10px;padding:22px 25px}
+body:has(.masthead) #expertise .dlg-expertise-icon{width:33px;height:33px;color:#315f85}
+body:has(.masthead) #expertise .dlg-expertise-card-body h3{font-weight:650}
+body:has(.masthead) #featured-advisory{background:#edf3f5}
+body:has(.masthead) #featured-advisory .dlg-advisory-options{gap:12px}
+#featured-advisory .dlg-commercial-offer{box-shadow:none;border-radius:0}
+body:has(.masthead) #about{background:#fff;border-bottom:1px solid #d5dfe5}
+body:has(.masthead) #about .home-founder-reference{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center;gap:clamp(28px,4vw,56px)}
+body:has(.masthead) #about .dlg-home-firm-copy .inline-links{display:flex;flex-wrap:wrap;gap:13px 20px}
+body:has(.masthead) #about .dlg-home-founder-card{background:#f5f7f8;padding:clamp(16px,2vw,26px);border:1px solid #d1dce2;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}
+body:has(.masthead) #about .dlg-home-founder-card .founder-feature{max-width:none;margin:0}
+body:has(.masthead) #about .dlg-home-founder-card .founder-feature img{aspect-ratio:4/5;object-fit:cover;border:0}
+body:has(.masthead) #sectors{background:#f6f8f9}
+body:has(.masthead) #sectors .home-sector-link{box-shadow:none;border-radius:0}
+body:has(.masthead) #insights{background:#fff}
+body:has(.masthead) #contact .dlg-home-contact{padding-block:8px}
+body:has(.masthead) #contact .dlg-home-contact-actions{gap:10px}
+@media(max-width:920px){.dlg-firm-trust-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding-block:12px;row-gap:8px}.dlg-firm-trust-grid>div,.dlg-firm-trust-grid>a{padding:10px 15px}.dlg-firm-trust-grid>:nth-child(2n){border-right:0}.dlg-firm-trust-grid>:nth-child(n+3){border-top:1px solid #cbd9e1;padding-top:14px}body:has(.masthead) #about .home-founder-reference{grid-template-columns:minmax(0,1fr);gap:25px}}
+@media(max-width:600px){.dlg-firm-trust-grid strong{font-size:14px}.dlg-firm-trust-grid>div strong{font-size:12px}.dlg-firm-trust-grid p,.dlg-firm-trust-grid>a>span{font-size:11px}.dlg-firm-trust-grid>div,.dlg-firm-trust-grid>a{padding-inline:9px}body:has(.masthead) #expertise .dlg-expertise-grid .practice-card{min-height:0;padding:17px 18px}body:has(.masthead) #about .dlg-home-founder-card{grid-template-columns:minmax(0,100px) minmax(0,1fr);gap:13px;padding:14px}body:has(.masthead) #about .dlg-home-founder-card .founder-feature img{width:100%;aspect-ratio:4/5}}
+/* Inner pages: consistent editorial headings, restrained advice panels and accessible FAQ. */
+body.resource-page .digital-site .digital-page-hero,body.resource-page .resource-hero{background:#f0f4f6;border-bottom:1px solid #cbd9e1;padding-block:clamp(32px,4.5vw,64px)}
+body.resource-page .digital-site .digital-page-hero::after,body.resource-page .resource-hero::after{background:linear-gradient(90deg,transparent 68%,#d8e5ed55);mask-image:none}
+body.resource-page .digital-site .digital-page-hero h1,body.resource-page .resource-hero h1{max-width:30ch;color:#17374e;font-weight:600}
+body.resource-page .digital-site .digital-page-hero .digital-lead{max-width:72ch;line-height:1.8;color:#4b6171}
+body.resource-page .digital-site .service-layout{gap:clamp(25px,4.5vw,65px);align-items:start}
+body.resource-page .digital-site .service-layout .deliverable-card{background:#f1f5f7;border:1px solid #c9d8e1;border-top:3px solid #315f85;padding:clamp(20px,2.5vw,31px);box-shadow:none;border-radius:0}
+body.resource-page .digital-site .digital-list li{line-height:1.75}
+body.resource-page .digital-site .dlg-engagement-faq{background:#f1f5f7;border-block:1px solid #d3e0e6}
+.dlg-faq-layout{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px);align-items:start}
+.dlg-faq-items{min-width:0;border-top:1px solid #c6d6df}
+.dlg-faq-item{border-bottom:1px solid #c6d6df;padding:0;background:transparent}
+.dlg-faq-item summary{display:grid;grid-template-columns:minmax(0,1fr) 18px;gap:12px;align-items:center;padding:15px 0;cursor:pointer;list-style:none;font-size:14px;font-weight:650;color:#17374e;line-height:1.65}
+.dlg-faq-item summary::-webkit-details-marker{display:none}
+.dlg-faq-item summary>span:last-child{font-size:21px;color:#315f85;line-height:1;transition:transform .15s}
+.dlg-faq-item[open] summary>span:last-child{transform:rotate(45deg)}
+.dlg-faq-item summary:focus-visible{outline:2px solid #315f85;outline-offset:2px}
+.dlg-faq-item>p{margin:0 0 15px;font-size:13px;color:#4b6171;line-height:1.8}
+.dlg-service-process{background:#fff;border-block:1px solid #d5dfe5}
+.dlg-service-process-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #cbd9e1;border-bottom:1px solid #cbd9e1}
+.dlg-service-process-grid article{padding:20px;border-right:1px solid #cbd9e1}
+.dlg-service-process-grid article:first-child{padding-left:0}
+.dlg-service-process-grid article:last-child{border-right:0}
+.dlg-process-index{color:#315f85;font-weight:650;font-size:11px}
+.dlg-service-process-grid h3{color:#17374e;font-size:15px;line-height:1.6;margin:7px 0}
+.dlg-service-process-grid p{color:#4b6171;font-size:13px;line-height:1.7;margin:0}
+.dlg-process-link{display:inline-block;margin-top:15px;font-weight:600;color:#315f85;text-underline-offset:4px}
+body.resource-page .digital-site .dlg-contact-page .dlg-contact-form{padding:clamp(18px,2.5vw,32px);background:#f1f5f7;border:1px solid #cbd9e1;border-top:3px solid #315f85;box-shadow:none;border-radius:0}
+@media(max-width:760px){.dlg-faq-layout{grid-template-columns:minmax(0,1fr);gap:20px}.dlg-service-process-grid{grid-template-columns:minmax(0,1fr)}.dlg-service-process-grid article{border-right:0;padding:14px 0;border-bottom:1px solid #d3dfe6}.dlg-service-process-grid article:last-child{border-bottom:0}.dlg-faq-item summary{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.dlg-faq-item summary>span:last-child{transition:none}}

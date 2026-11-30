@@ -37,6 +37,10 @@ const arrow = '<span aria-hidden="true">↗</span>';
 const link = (url, ka, en, cls = 'text-link') =>
   `<a class="${cls}" href="${url}">${tr(ka, en)} ${arrow}</a>`;
 
+function firmTrust(){
+ return `<section class="dlg-firm-trust" aria-label="ფირმის სპეციალიზაცია და გამოცდილება" data-en-aria="Our specialism and experience"><div class="wrap dlg-firm-trust-grid"><div class="dlg-firm-trust-intro">${tr('სპეციალიზებული იურიდიული ფირმა','Specialist law firm','strong')}${tr('ქართული და საერთაშორისო ბიზნესისთვის','For Georgian and international businesses','p')}</div><a href="/about/founder/">${tr('7 წელი','7 years','strong')}${tr('დამფუძნებლის პროფესიული გამოცდილება','Founder’s legal experience','span')}</a><a href="/about/founder/">${tr('ლონდონი','London','strong')}${tr('სპეციალიზებული იურიდიული განათლება','Specialist legal education','span')}</a><a href="/resources/">${tr('AI & Law','AI & Law','strong')}${tr('კვლევა და პროფესიული საქმიანობა','Research and legal practice','span')}</a></div></section>`;
+}
+
 function clientEntrances() {
   const matters = [
     ['/advisory/', 'AI-ის დანერგვა', 'Adopting AI', 'AI-ის გამოყენების წესები და სამართლებრივი რისკები', 'AI policies and legal risk assessment'],
@@ -97,7 +101,7 @@ function homePractices() {
     <div class="dlg-expertise-card-body"><h3>${tr(group.name.ka,group.name.en)}</h3>${tr(shortPractice[group.key][0],shortPractice[group.key][1],'p')}</div>
     <div class="dlg-expertise-card-foot">${tr('ვრცლად','Explore practice')}</div>
   </a>`).join('');
-  return `<section class="section" id="expertise" aria-labelledby="expertise-title"><div class="wrap"><div class="section-head dlg-expertise-head"><div><h2 id="expertise-title">${tr('ჩვენი სპეციალიზაცია','Our expertise')}</h2></div>${link('/services/','ყველა მიმართულება','All practice areas')}</div><div class="dlg-expertise-grid">${cards}</div></div></section>`;
+  return `<section class="section" id="expertise" aria-labelledby="expertise-title"><div class="wrap"><div class="section-head dlg-expertise-head"><div><h2 id="expertise-title">${tr('იურიდიული მომსახურება','Legal practice areas')}</h2>${tr('სპეციალიზებული სამართლებრივი მხარდაჭერა ბიზნესის ყოველდღიური საქმიანობისა და განვითარებისათვის.','Specialist legal support for business operations and growth.','p','dlg-section-description')}</div>${link('/services/','ყველა მიმართულება','All practice areas')}</div><div class="dlg-expertise-grid">${cards}</div></div></section>`;
 }
 
 function audience() {
@@ -107,7 +111,7 @@ function audience() {
   return `<section class="section sectors" id="sectors" aria-labelledby="sectors-heading">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="sectors-heading">${tr('სექტორები','Sectors we advise')}</h2>
+        <div><h2 id="sectors-heading">${tr('სექტორები','Sectors we advise')}</h2>${tr('თქვენი საქმიანობის სპეციფიკის გათვალისწინებით.','Advice informed by the nature of your business.','p','dlg-section-description')}</div>
         ${link('/business/', 'ყველა სექტორი', 'All sectors')}
       </div>
       <div class="home-sectors">${cards}</div>
@@ -120,10 +124,10 @@ function about() {
     <div class="wrap home-founder-reference">
       <div class="dlg-home-firm-copy">
         ${tr('ჩვენ შესახებ','ABOUT THE FIRM','p','eyebrow')}
-        <h2 id="about-heading">${tr('Digital Law Georgia','Digital Law Georgia')}</h2>
+        <h2 id="about-heading">${tr('სამართალი. ბიზნესი. ტექნოლოგიები.','Law. Business. Technology.')}</h2>
         ${tr('Digital Law Georgia ტექნოლოგიურ და კომერციულ სამართალში სპეციალიზებული იურიდიული ფირმაა. სამართლებრივ საკითხებს ვაფასებთ თქვენი ბიზნესმოდელის, ტექნოლოგიებისა და კომერციული მიზნების გათვალისწინებით.','Digital Law Georgia is a specialist technology and commercial law firm. We consider legal matters in the context of your business model, technology and commercial objectives.','p','dlg-home-firm-lead')}
         ${tr('კლიენტებთან უშუალოდ ვთანამშრომლობთ და სამუშაოს მოცულობას წინასწარ ვათანხმებთ.','We work directly with clients and agree the scope before work begins.','p','dlg-home-firm-lead')}
-        <div class="inline-links">${link('/about/','ვრცლად ფირმის შესახებ','About the firm')}</div>
+        <div class="inline-links">${link('/about/','ვრცლად ფირმის შესახებ','About the firm')}${link('/about/founder/','გამოცდილება და კვალიფიკაცია','Experience and qualifications')}</div>
         <div class="dlg-home-firm-principles" aria-label="ჩვენი მიდგომა" data-en-aria="Our approach">
           <a href="/services/"><span class="dlg-firm-principle-index" aria-hidden="true">01</span>${tr('სპეციალიზებული ცოდნა','Specialist expertise','strong')}${arrow}</a>
           <a href="/how-we-work/"><span class="dlg-firm-principle-index" aria-hidden="true">02</span>${tr('უშუალო თანამშრომლობა','Direct collaboration','strong')}${arrow}</a>
@@ -152,7 +156,7 @@ function insights(rows) {
   return `<section class="section" id="insights" aria-labelledby="insights-heading">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="insights-heading">${tr('კვლევები და ანალიტიკა','Insights and research')}</h2>
+        <div><h2 id="insights-heading">${tr('კვლევები და ანალიტიკა','Insights and research')}</h2>${tr('პრაქტიკული სამართლებრივი გზამკვლევები და კვლევები.','Practical legal guides and research.','p','dlg-section-description')}</div>
         ${link('/resources/', 'ყველა სტატია', 'All insights')}
       </div>
       <div class="article-grid">${articles}</div><a class="home-research-note" href="https://arxiv.org/abs/2607.21345" target="_blank" rel="noopener noreferrer"><div>${tr('სამეცნიერო ნაშრომი · 2026', 'Research paper · 2026', 'p', 'eyebrow')}${tr('ავტონომიური და აგენტური AI-ის რეგულირება', 'Regulating Autonomous and Agentic AI', 'strong')}</div><span class="research-link-label">${tr('ნაშრომის ნახვა', 'Read the paper')} ${arrow}</span></a>${clientToolsUpdates()}
@@ -161,7 +165,7 @@ function insights(rows) {
 }
 
 export function renderHomepage(source, rows) {
-  return source.replace('<!-- home-entrances -->', clientEntrances())
+  return source.replace('<!-- home-trust -->',firmTrust()).replace('<!-- home-entrances -->', clientEntrances())
     .replace('<!-- home-practices -->', homePractices())
     .replace('<!-- international-feature -->', internationalFeature())
     .replace('<!-- home-sectors -->', audience())

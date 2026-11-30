@@ -18,7 +18,7 @@ document.addEventListener('keydown', event => {
   setMenuState(false);
   menu.focus();
 });
-window.matchMedia('(min-width: 921px)').addEventListener('change', event => {
+window.matchMedia('(min-width: 1101px)').addEventListener('change', event => {
   if (event.matches) setMenuState(false);
 });
 

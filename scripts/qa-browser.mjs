@@ -85,7 +85,7 @@ try{
     if(width<=920){await page.locator('.menu-btn').click();check(await page.locator('.nav').isVisible(),'Mobile navigation failed');await page.locator('.menu-btn').click();}
     check(await page.locator('#enquiry-form').count()===0,'No duplicate homepage enquiry form');
     const order=await page.evaluate(()=>Array.from(document.querySelectorAll('main #expertise,main #about,main #sectors,main #featured-advisory,main #business-tools,main #georgia-business,main #insights,main #contact')).map(x=>x.id));
-    check(JSON.stringify(order)===JSON.stringify(['expertise','about','sectors','featured-advisory','business-tools','georgia-business','insights','contact']),'Homepage hierarchy incorrect');
+    check(JSON.stringify(order)===JSON.stringify(['expertise','featured-advisory','business-tools','about','sectors','georgia-business','insights','contact']),'Homepage hierarchy incorrect');
     check(await page.locator('.dlg-home-contact-actions > a.primary').getAttribute('href')==='/contact/','Dedicated contact route missing');
     await page.locator('[data-language-link="en"]').click();await page.waitForURL(base+'/en/');
     check((await page.locator('html').getAttribute('lang'))==='en','English language link failed');
@@ -113,7 +113,11 @@ try{
     await page.waitForTimeout(9000);
     check(await prompt.isHidden(),'Prompt must not repeat within a session');
     if(width<=920)await page.locator('.menu-btn').click();
+    await page.locator('[data-dlg-practice-toggle]').click();
+    check(await page.locator('#dlg-practice-nav-panel').isVisible(),'Legal practice navigation did not open');
+    check(await page.locator('#dlg-practice-nav-panel .dlg-practice-nav-item').count()===6,'Six legal practice links required');
     await page.locator('[data-dlg-advisory-toggle]').click();
+    check(await page.locator('#dlg-practice-nav-panel').isHidden(),'Two disclosure menus cannot remain open');
     check(await page.locator('#dlg-advisory-nav-panel').isVisible(),'Advisory navigation did not open');
     check(await page.locator('#dlg-advisory-nav-panel .dlg-advisory-nav-item').count()===4,'Header must show four advisory links');
     await page.locator('[data-dlg-advisory-toggle]').press('Escape');

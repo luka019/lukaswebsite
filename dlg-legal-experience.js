@@ -30,21 +30,28 @@
  dialog.addEventListener('close',()=>{input.value='';category='all';update();if(opener&&opener.isConnected)opener.focus();opener=null;});
  update();
 })();
-/* Accessible disclosure navigation. Core routes remain available without JavaScript. */
+/* Accessible disclosure navigation, shared by the legal and technology menus. */
 (()=>{'use strict';
- const root=document.querySelector('[data-dlg-advisory-nav]');if(!root)return;
- const toggle=root.querySelector('[data-dlg-advisory-toggle]'),panel=root.querySelector('.dlg-advisory-nav-panel'),main=root.querySelector('.dlg-advisory-nav-root');
- if(!toggle||!panel||!main)return;
- toggle.hidden=false;
- function set(open,focus=false){panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));if(focus)toggle.focus();}
- toggle.addEventListener('click',()=>set(panel.hidden));
- root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){e.preventDefault();e.stopPropagation();set(false,true);}});
- document.addEventListener('pointerdown',e=>{if(!root.contains(e.target))set(false);});
- root.addEventListener('focusout',e=>{if(e.relatedTarget&&!root.contains(e.relatedTarget))set(false);});
- root.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));
+ const roots=[...document.querySelectorAll('[data-dlg-advisory-nav],[data-dlg-practice-nav]')];
+ if(!roots.length)return;
+ const controls=[];
+ for(const root of roots){
+  const toggle=root.querySelector('[data-dlg-advisory-toggle],[data-dlg-practice-toggle]'),panel=root.querySelector('.dlg-advisory-nav-panel'),main=root.querySelector('.dlg-advisory-nav-root,.dlg-practice-nav-root');
+  if(!toggle||!panel||!main)continue;
+  toggle.hidden=false;
+  const set=(open,focus=false)=>{panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));if(focus)toggle.focus();};
+  controls.push({root,set});
+  toggle.addEventListener('click',()=>{const open=panel.hidden;controls.forEach(c=>{if(c.root!==root)c.set(false);});set(open);});
+  root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){e.preventDefault();e.stopPropagation();set(false,true);}});
+  document.addEventListener('pointerdown',e=>{if(!root.contains(e.target))set(false);});
+  root.addEventListener('focusout',e=>{if(e.relatedTarget&&!root.contains(e.relatedTarget))set(false);});
+  root.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));
+  const route=location.pathname.replace(/^\/en(?=\/)/,'');
+  const section=root.hasAttribute('data-dlg-practice-nav')?'/services/':'/advisory/';
+  if(route.startsWith(section))main.setAttribute('aria-current','page');
+ }
+ const closeAll=()=>controls.forEach(c=>c.set(false));
  const menu=document.querySelector('.menu-btn,[data-menu-toggle]');
- if(menu){new MutationObserver(()=>{if(menu.getAttribute('aria-expanded')!=='true')set(false);}).observe(menu,{attributes:true,attributeFilter:['aria-expanded']});}
- window.matchMedia('(max-width:920px)').addEventListener('change',()=>set(false));
- const route=location.pathname.replace(/^\/en(?=\/)/,'');
- if(route.startsWith('/advisory/'))main.setAttribute('aria-current','page');
+ if(menu)new MutationObserver(()=>{if(menu.getAttribute('aria-expanded')!=='true')closeAll();}).observe(menu,{attributes:true,attributeFilter:['aria-expanded']});
+ window.matchMedia('(max-width:1100px)').addEventListener('change',closeAll);
 })();

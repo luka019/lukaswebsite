@@ -18,7 +18,7 @@
       if (open) nav.querySelector('a')?.focus();
     });
     nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenuState(false)));
-    const desktopMenu = window.matchMedia('(min-width: 701px)');
+    const desktopMenu = window.matchMedia('(min-width: 1101px)');
     const resetOnDesktop = () => { if (desktopMenu.matches) setMenuState(false); };
     if (desktopMenu.addEventListener) desktopMenu.addEventListener('change', resetOnDesktop);
     else desktopMenu.addListener?.(resetOnDesktop);
