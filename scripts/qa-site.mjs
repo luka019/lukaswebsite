@@ -351,8 +351,11 @@ for(const prefix of ['','en/']){
   assert(anchors.length>=2&&new Set(anchors).size===anchors.length,'Service contents must link to unique real sections '+prefix+p);
   for(const id of anchors)assert(page.includes('id="'+id+'"'),'Broken service contents anchor '+prefix+p+'#'+id);
   assert(page.includes('class="dlg-detail-hero-action"')&&page.includes('class="dlg-detail-action"'),'Visible consultation routes missing '+prefix+p);
-  const image=page.match(/--dl-detail-photo:url\('([^']+)'\)/)?.[1];
-  assert(image&&fs.existsSync(path.join(root,image.slice(1))),'Contextual banner photograph missing '+prefix+p);
+  const image=page.match(/class="digital-page-hero dlg-detail-hero" data-photo="([^"]+)"/)?.[1]||page.match(/data-photo="(technology|financial-services|commerce|startups-investors|international|legal-teams)"/)?.[1];
+  assert(image&&fs.existsSync(path.join(root,'assets/sectors',image+'.jpg'))&&editorialCSS.includes('[data-photo="'+image+'"]'),'Contextual banner photograph missing '+prefix+p);
  }
 }
 console.log('Shared design system, service page navigation and contextual photography checks passed; '+total+' total assertions.');
+
+for(const prefix of ['','en/']){const landing=file(prefix+'index.html');const offers=[...landing.matchAll(/<div class="dlg-advisory-benefit">([\s\S]*?)<\/div>/g)];assert(offers.length===4&&offers.every(m=>!m[1].includes('<strong')),'Each homepage advisory card should communicate one outcome without a repeated label');}
+console.log('Concise homepage card content checks passed; '+total+' total assertions.');
