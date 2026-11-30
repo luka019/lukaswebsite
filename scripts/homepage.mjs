@@ -102,8 +102,8 @@ function audience() {
 
 
 function about(){
- return `<section class="section dlg-editorial-introduction" id="about" aria-labelledby="about-heading">
- <div class="wrap home-founder-reference">
+ return `<section class="section dlg-editorial-introduction dlg-firm-story" id="about" aria-labelledby="about-heading">
+ <div class="wrap dlg-firm-story-grid">
   <div class="dlg-home-firm-copy">
    ${tr('Digital Law Georgia-ს შესახებ','ABOUT DIGITAL LAW GEORGIA','p','eyebrow')}
    <h2 id="about-heading">${tr('სამართლებრივი ცოდნა. ტექნოლოგიური ხედვა.','Legal expertise. Technology insight.')}</h2>
@@ -116,8 +116,14 @@ function about(){
    </div>
    <div class="dlg-editorial-intro-footer">${link('/about/','ფირმის შესახებ','About the firm')}${tr('თბილისი · ქართულად და ინგლისურად','Tbilisi · Georgian and English','span','dlg-editorial-location')}</div>
   </div>
-  <aside class="dlg-home-founder-card" aria-label="დამფუძნებელი" data-en-aria="Founder">
-   <figure class="founder-feature"><img src="/assets/profile/founder-portrait.webp" alt="ლუკა შახყულაშვილი" data-en-alt="Luka Shakhkulashvili" width="900" height="900" loading="eager" decoding="async"></figure>
+  <figure class="dlg-firm-story-photo"><img src="/assets/sectors/international.jpg" alt="" width="1200" height="760" loading="lazy" decoding="async"></figure>
+ </div></section>`;
+}
+
+function founderShowcase(){
+ return `<section class="section dlg-founder-showcase" id="founder" aria-label="დამფუძნებლის შესახებ" data-en-aria="Meet the founder"><div class="wrap home-founder-reference">
+   <aside class="dlg-home-founder-card" aria-label="დამფუძნებელი" data-en-aria="Founder">
+   <figure class="founder-feature"><img src="/assets/profile/founder-portrait.webp" alt="ლუკა შახყულაშვილი" data-en-alt="Luka Shakhkulashvili" width="900" height="900" loading="lazy" decoding="async"></figure>
    <div class="dlg-home-founder-copy">
     ${tr('დამფუძნებელი','FOUNDER','p','eyebrow')}
     <h3>${tr('ლუკა შახყულაშვილი','Luka Shakhkulashvili')}</h3>
@@ -171,6 +177,6 @@ export function renderHomepage(source, rows) {
     .replace('<!-- international-feature -->', internationalFeature())
     .replace('<!-- home-sectors -->', audience())
     .replace('<!-- home-founder -->', about())
-    .replace('<!-- home-engagement -->', featuredAdvisory())
+    .replace('<!-- home-engagement -->', featuredAdvisory()+founderShowcase())
     .replace('<!-- home-insights -->', insights(rows)+clientJourney());
 }
