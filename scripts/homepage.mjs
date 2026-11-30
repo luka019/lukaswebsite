@@ -40,10 +40,10 @@ const link = (url, ka, en, cls = 'text-link') =>
 const advisoryOutcomes={"contracts":["ერთიანი რეესტრი და ხელშეკრულებების ვადების კონტროლი.","A central repository and renewal tracking."],"corporate":["მოწესრიგებული პროცესები და ნაკლები ხელით შესასრულებელი სამუშაო.","Clear workflows and fewer manual tasks."],"ai":["დანერგვის გეგმა და AI-ის გამოყენების წესები.","An adoption roadmap and rules for AI use."],"privacy":["შიდა პოლიტიკა, პასუხისმგებლობები და სამოქმედო გეგმა.","Internal policies, accountable owners and an action plan."]};
 function featuredAdvisory() {
  const offers=[
- ['/advisory/contract-lifecycle-management/','ხელშეკრულებების მართვის სისტემის დანერგვა','Contract Lifecycle Management (CLM)','პლატფორმის შერჩევა, დანერგვა და სამუშაო პროცესების გამართვა.','Platform selection, implementation and workflow configuration.','contracts'],
- ['/advisory/legal-ai-automation/','იურიდიული პროცესების გაციფრულება და ავტომატიზაცია','Legal operations & digital transformation','დოკუმენტების ავტომატიზაცია და AI აგენტების გამოყენება.','Document automation and AI agents.','corporate'],
+ ['/advisory/contract-lifecycle-management/','ხელშეკრულებების მართვა (CLM)','Contract Lifecycle Management (CLM)','პლატფორმის შერჩევა, დანერგვა და სამუშაო პროცესების გამართვა.','Platform selection, implementation and workflow configuration.','contracts'],
+ ['/advisory/legal-ai-automation/','იურიდიული პროცესების ავტომატიზაცია','Legal process automation','დოკუმენტების ავტომატიზაცია და AI აგენტების გამოყენება.','Document automation and AI agents.','corporate'],
  ['/advisory/ai-governance-implementation/','AI-ის დანერგვა და მართვა','AI implementation & governance','AI ინსტრუმენტების შერჩევა და რისკების შეფასება.','AI tool selection and risk assessment.','ai'],
- ['/advisory/digital-compliance/','ციფრული ბიზნესის სამართლებრივი შესაბამისობა','Digital business compliance','მარეგულირებელი მოთხოვნებისა და არსებული კონტროლის შეფასება.','Review regulatory requirements and existing controls.','privacy']
+ ['/advisory/digital-compliance/','ციფრული ბიზნესის შესაბამისობა','Digital business compliance','მარეგულირებელი მოთხოვნებისა და არსებული კონტროლის შეფასება.','Review regulatory requirements and existing controls.','privacy']
  ];
  return `<section class="section dlg-commercial-offers" id="featured-advisory" aria-labelledby="featured-advisory-title">
   <div class="wrap dlg-advisory-layout">
@@ -55,7 +55,7 @@ function featuredAdvisory() {
     </div>
     ${transformationAssessmentFeature()}
     <div class="dlg-advisory-options">
-      ${offers.map(([url,ka,en,descKa,descEn,key],i)=>`<a class="dlg-commercial-offer" href="${url}"><div class="dlg-advisory-option-top"><svg class="dlg-advisory-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${expertiseIcons[key]}</svg><span class="dlg-advisory-index" aria-hidden="true">0${i+1}</span></div>${tr(ka,en,'h3')}${tr(descKa,descEn,'p')}<div class="dlg-advisory-benefit">${tr('სამუშაოს შედეგი','Deliverable','strong')}${tr(...advisoryOutcomes[key])}</div><span class="dlg-advisory-option-more">${tr('მომსახურების შესახებ','Explore service')}<span class="dlg-advisory-option-arrow" aria-hidden="true">↗</span></span></a>`).join('')}
+      ${offers.map(([url,ka,en,descKa,descEn,key],i)=>`<a class="dlg-commercial-offer" href="${url}"><div class="dlg-advisory-option-top"><svg class="dlg-advisory-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${expertiseIcons[key]}</svg><span class="dlg-advisory-index" aria-hidden="true">0${i+1}</span></div>${tr(ka,en,'h3')}<div class="dlg-advisory-benefit">${tr(...advisoryOutcomes[key])}</div><span class="dlg-advisory-option-more">${tr('მომსახურების შესახებ','Explore service')}<span class="dlg-advisory-option-arrow" aria-hidden="true">↗</span></span></a>`).join('')}
     </div>
     ${clientToolsHome()}
   </div>
@@ -107,8 +107,8 @@ function about(){
   <div class="dlg-home-firm-copy">
    ${tr('Digital Law Georgia-ს შესახებ','ABOUT DIGITAL LAW GEORGIA','p','eyebrow')}
    <h2 id="about-heading">${tr('სამართლებრივი ცოდნა. ტექნოლოგიური ხედვა.','Legal expertise. Technology insight.')}</h2>
-   ${tr('Digital Law Georgia ტექნოლოგიურ და კომერციულ სამართალში სპეციალიზებული იურიდიული ფირმაა. ვაერთიანებთ საქართველოს სამართლის პრაქტიკულ ცოდნას, საერთაშორისო განათლებასა და ტექნოლოგიების მუშაობის გაგებას, რათა ბიზნესმა სამართლებრივად გამართული გადაწყვეტილებები მიიღოს.','Digital Law Georgia is a specialist technology and commercial law firm. We combine practical knowledge of Georgian law, international education and an understanding of technology to help businesses make sound legal decisions.','p','dlg-editorial-firm-lead')}
-   ${tr('ჩვენი ამოცანაა, სამართლებრივი მოთხოვნები ბიზნესისთვის გასაგებ და პრაქტიკულ გადაწყვეტილებებად ვაქციოთ. ვაფასებთ რისკებს, განვიხილავთ ალტერნატივებს და ვგეგმავთ კონკრეტულ ნაბიჯებს.','We turn legal requirements into practical decisions for businesses. We assess risks, explain alternatives and identify concrete next steps.','p','dlg-editorial-firm-body')}
+   ${tr('Digital Law Georgia ტექნოლოგიურ და კომერციულ სამართალში სპეციალიზებული იურიდიული ფირმაა. ქართულ და საერთაშორისო კომპანიებს ვეხმარებით სამართლებრივად გამართული ბიზნესგადაწყვეტილებების მიღებაში.','Digital Law Georgia is a specialist technology and commercial law firm. We help Georgian and international businesses make sound legal decisions.','p','dlg-editorial-firm-lead')}
+   ${tr('ვაფასებთ სამართლებრივ რისკებს, ვთავაზობთ ბიზნესს ალტერნატივებს და ვგეგმავთ კონკრეტულ ნაბიჯებს.','We assess legal risks, explain alternatives and identify concrete next steps.','p','dlg-editorial-firm-body')}
    <div class="dlg-home-firm-principles" aria-label="ჩვენი მიდგომა" data-en-aria="Our approach">
      <a href="/services/">${tr('ტექნოლოგიური სპეციალიზაცია','Technology specialism','strong')}${arrow}</a>
      <a href="/how-we-work/">${tr('დამფუძნებლის უშუალო ჩართულობა','Direct founder involvement','strong')}${arrow}</a>
@@ -128,11 +128,11 @@ function founderShowcase(){
     ${tr('დამფუძნებელი','FOUNDER','p','eyebrow')}
     <h3>${tr('ლუკა შახყულაშვილი','Luka Shakhkulashvili')}</h3>
     ${tr('ტექნოლოგიური და კომერციული სამართლის იურისტი','Technology and commercial lawyer','p','founder-role')}
-    ${tr('ჩემი პროფესიული საქმიანობა აერთიანებს იურიდიულ პრაქტიკას, ხელოვნური ინტელექტის რეგულირების კვლევასა და სამართლის ტექნოლოგიების განვითარებას.','My professional work combines legal practice, research into AI regulation and the development of legal technology.','p','dlg-founder-statement')}
+    ${tr('ვაერთიანებ კომერციული სამართლის პრაქტიკას, AI-ის რეგულირების კვლევასა და ტექნოლოგიური პროდუქტების განვითარების გამოცდილებას.','I combine commercial law practice, AI regulation research and experience in technology product development.','p','dlg-founder-statement')}
     <div class="founder-credentials">
-     <div class="dlg-founder-fact"><strong>${tr('7 წელი','7 years')}</strong>${tr('იურიდიული გამოცდილება კერძო და საჯარო სექტორში, მათ შორის BDO Georgia-ში','Legal experience in the private and public sectors, including BDO Georgia','p')}</div>
-     <div class="dlg-founder-fact"><strong>Queen Mary University of London</strong>${tr('ტექნოლოგიების, მედიისა და ტელეკომუნიკაციების სამართლის მაგისტრი','LLM in Technology, Media and Telecommunications Law','p')}</div>
-     <div class="dlg-founder-fact"><strong>IAPP</strong>${tr('დასრულებული AI Governance Professional (AIGP) სასწავლო პროგრამა','Completed AI Governance Professional (AIGP) training','p')}</div>
+     <div class="dlg-founder-fact"><strong>${tr('7 წელი','7 years')}</strong>${tr('იურიდიული პრაქტიკა, მათ შორის BDO Georgia-ში','Legal practice, including BDO Georgia','p')}</div>
+     <div class="dlg-founder-fact"><strong>Queen Mary University of London</strong>${tr('ტექნოლოგიური სამართლის მაგისტრი','LLM in technology law','p')}</div>
+     <div class="dlg-founder-fact"><strong>IAPP</strong>${tr('AI Governance Professional (AIGP) ტრენინგი','AI Governance Professional (AIGP) training','p')}</div>
     </div>
     ${link('/about/founder/','სრული პროფესიული პროფილი','Full professional profile')}
    </div>
@@ -165,11 +165,11 @@ function insights(rows) {
 
 function clientJourney(){
  const steps=[
- ['01','გავეცნოთ თქვენს საკითხს','Understand your matter','პირველ შეხვედრაზე განვიხილავთ თქვენს მიზანს, სამართლებრივ საკითხებსა და ბიზნესის საჭიროებებს.','At the initial meeting, we discuss your objectives, legal issues and business needs.'],
+ ['01','გავეცნოთ თქვენს საკითხს','Understand your matter','განვიხილავთ თქვენს მიზანს და სამართლებრივ საკითხს.','We discuss your objectives and legal matter.'],
  ['02','შევათანხმოთ სამუშაოს ფარგლები','Agree the scope','წინასწარ განვსაზღვრავთ სამუშაოს მოცულობას, მოსალოდნელ შედეგს, ვადებსა და ანაზღაურებას.','We agree the scope, expected deliverables, timing and fees before work begins.'],
- ['03','მივიღოთ პრაქტიკული გადაწყვეტილება','Move towards a practical solution','მიიღებთ სამართლებრივ ანალიზს, რისკების შეფასებას და თქვენი საკითხისთვის შესაბამის რეკომენდაციებს ან დოკუმენტებს.','You receive legal analysis, a risk assessment and recommendations or documents tailored to your matter.']
+ ['03','მივიღოთ პრაქტიკული გადაწყვეტილება','Move towards a practical solution','მიიღებთ სამართლებრივ ანალიზს, რეკომენდაციებს ან შეთანხმებულ დოკუმენტებს.','You receive legal analysis, recommendations or agreed documents.']
  ];
- return `<section class="section dlg-client-journey" id="client-journey" aria-labelledby="client-journey-title"><div class="wrap dlg-journey-layout"><div class="dlg-journey-intro">${tr('თანამშრომლობის პროცესი','WORKING WITH US','p','eyebrow')}<h2 id="client-journey-title">${tr('მკაფიო პროცესი. პრაქტიკული შედეგი.','A clear process. Practical outcomes.')}</h2>${tr('იცოდეთ, როგორ ვმუშაობთ, რაზე ვთანხმდებით და რა შედეგს უნდა ელოდოთ თანამშრომლობისგან.','Know how we work, what we agree and what you can expect from the engagement.','p','dlg-journey-lead')}${link('/how-we-work/','ჩვენი სამუშაო მიდგომა','How we work')}</div><ol class="dlg-journey-steps">${steps.map(([n,ka,en,descKa,descEn])=>`<li><span class="dlg-journey-number" aria-hidden="true">${n}</span><div>${tr(ka,en,'h3')}${tr(descKa,descEn,'p')}</div></li>`).join('')}</ol></div></section>`;
+ return `<section class="section dlg-client-journey" id="client-journey" aria-labelledby="client-journey-title"><div class="wrap dlg-journey-layout"><div class="dlg-journey-intro">${tr('თანამშრომლობის პროცესი','WORKING WITH US','p','eyebrow')}<h2 id="client-journey-title">${tr('მკაფიო პროცესი. პრაქტიკული შედეგი.','A clear process. Practical outcomes.')}</h2>${tr('სამუშაოს ფარგლები და შედეგები თავიდანვე მკაფიოა.','A clear scope and expected outcomes from the outset.','p','dlg-journey-lead')}${link('/how-we-work/','ჩვენი სამუშაო მიდგომა','How we work')}</div><ol class="dlg-journey-steps">${steps.map(([n,ka,en,descKa,descEn])=>`<li><span class="dlg-journey-number" aria-hidden="true">${n}</span><div>${tr(ka,en,'h3')}${tr(descKa,descEn,'p')}</div></li>`).join('')}</ol></div></section>`;
 }
 
 export function renderHomepage(source, rows) {
