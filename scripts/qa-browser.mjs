@@ -59,9 +59,9 @@ try{
     check(await page.locator('.dlg-practice-head-actions .dlg-matter-finder').count()===1,'Finder belongs with legal practices');
     check(await page.locator('#engagement,.engagement-steps').count()===0,'Standalone engagement block should be absent');
     await heroPhoto.evaluate(image=>image.decode());
-    check(await heroPhoto.evaluate(image=>getComputedStyle(image).objectFit==='cover'),'Hero artwork must fill the seamless composition');
+    check(await heroPhoto.evaluate(image=>getComputedStyle(image).objectFit==='contain'),'Founder portrait must fit without cropping');
     check(await page.locator('.hero-photo').evaluate(el=>getComputedStyle(el).borderTopWidth==='0px'),'Hero artwork must not have a separate frame');
-    check(await page.locator('.hero-content h1').evaluate(el=>parseFloat(getComputedStyle(el).fontSize)<=39),'Homepage Georgian title must remain compact');
+    check(await page.locator('.hero-content h1').evaluate(el=>el.scrollWidth<=el.clientWidth+1),'The Georgian headline must fit its column');
     const articleColumns=await page.locator('#insights .article-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
     check(articleColumns===(width>740?3:1),'Publication grid must reflow for mobile');
     check(await heroPhoto.evaluate(image=>image.naturalWidth>0&&image.getBoundingClientRect().width>0),'Hero photograph failed to render');
@@ -86,11 +86,11 @@ try{
     if(width<=1100){await page.locator('.menu-btn').click();check(await page.locator('.nav').isVisible(),'Mobile navigation failed');await page.locator('.menu-btn').click();}
     check(await page.locator('#enquiry-form').count()===0,'No duplicate homepage enquiry form');
     const order=await page.evaluate(()=>Array.from(document.querySelectorAll('main #expertise,main #about,main #sectors,main #featured-advisory,main #business-tools,main #georgia-business,main #insights,main #contact')).map(x=>x.id));
-    check(JSON.stringify(order)===JSON.stringify(['about','expertise','featured-advisory','business-tools','sectors','georgia-business','insights','contact']),'Homepage hierarchy incorrect');
+    check(JSON.stringify(order)===JSON.stringify(['expertise','about','featured-advisory','business-tools','sectors','georgia-business','insights','contact']),'Homepage hierarchy incorrect');
     check(await page.locator('.dlg-home-contact-actions > a.primary').getAttribute('href')==='/contact/','Dedicated contact route missing');
     await page.locator('[data-language-link="en"]').click();await page.waitForURL(base+'/en/');
     check((await page.locator('html').getAttribute('lang'))==='en','English language link failed');
-    check((await page.locator('h1').innerText()).replace(/\s+/g,' ').trim()==='Legal services for digital businesses.','English headline missing');
+    check((await page.locator('h1').innerText()).replace(/\s+/g,' ').trim()==='Legal counsel for digital businesses.','English headline missing');
     check(await page.locator('.dlg-advisory-nav-root').getAttribute('href')==='/en/advisory/','English advisory route failed');
     await page.locator('.dlg-matter-finder').click();await page.locator('#dlg-finder-input').fill('VASP');check(await page.locator('.dlg-finder-result:visible a').getAttribute('href')==='/en/services/virtual-assets/','English legal search route failed');await page.keyboard.press('Escape');await page.locator('#dlg-legal-finder').waitFor({state:'hidden'});
     await page.locator('[data-language-link="ka"]').click();await page.waitForURL(base+'/');
@@ -202,7 +202,7 @@ try{
   const noJs=await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:844}});
   await noJs.goto(base+'/en/',{waitUntil:'networkidle'});
   check((await noJs.locator('html').getAttribute('lang'))==='en','English no-JS HTML language failed');
-  check((await noJs.locator('.hero h1').innerText()).replace(/\s+/g,' ').trim()==='Legal services for digital businesses.','English content requires JavaScript');
+  check((await noJs.locator('.hero h1').innerText()).replace(/\s+/g,' ').trim()==='Legal counsel for digital businesses.','English content requires JavaScript');
   check((await noJs.locator('.dlg-practice-tile').count())===6,'No-JS service directory incomplete');
   await noJs.goto(base+'/en/business/georgia/');
   await noJs.locator('[data-language-link="ka"]').click();

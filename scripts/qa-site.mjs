@@ -25,10 +25,10 @@ for(const [page,lang] of [[home,'ka'],[englishHome,'en']]){
  assert((page.match(/class="home-article-media"/g)||[]).length===3,'Three editorial insight images required');
  assert(page.includes('class="founder-credentials"')&&page.includes('class="dlg-home-firm-copy"')&&page.includes('class="dlg-home-founder-card"'),'Firm and founder must be clearly distinguished');
  assert(page.includes('class="dlg-practice-gallery"')&&!page.includes('class="dlg-practice-stage"')&&page.includes('class="hero-content"')&&!page.includes('class="dlg-hero-foot"'),'Signature hero and editorial expertise grid required');
- assert(page.includes('/dlg-atlas.css?v=20261127-preferred-finish-v4')&&page.includes('/dlg-legal-experience.css?v=20261130-editorial11')&&page.includes('/dlg-legal-experience.js?v=20261130-audit10'),'Preferred identity and interactive assets required');
+ assert(page.includes('/dlg-atlas.css?v=20261127-preferred-finish-v4')&&page.includes('/dlg-legal-experience.css?v=20261201-founder')&&page.includes('/dlg-legal-experience.js?v=20261130-audit10'),'Preferred identity and interactive assets required');
  assert(page.includes('id="dlg-legal-finder"')&&page.includes('id="dlg-finder-title"')&&page.includes('class="dlg-brand-legal"')&&(page.match(/class="dlg-finder-result"/g)||[]).length===26,'Bilingual local legal finder and explicit law-firm identity required');
  assert(page.includes('dlg-home-firm-principles')&&page.includes('/dlg-polish.css?v=20261127-v1')&&page.includes('/dlg-polish.js?v=20261127-v1'),'Shared polish layer and firm approach missing');
- assert(page.includes('class="hero-photo"')&&page.includes('src="/assets/editorial/human-machine.webp"')&&page.includes('human-machine-small.webp 640w')&&page.includes('fetchpriority="high"'),'Responsive human and technology hero artwork required');
+ assert(page.includes('class="hero-photo"')&&page.includes('src="/assets/profile/founder-portrait.webp"')&&page.includes('class="hero-profile-link"')&&page.includes('fetchpriority="high"'),'Founder portrait and profile link required');
  assert(page.includes(lang==='ka'?'სპეციალიზებული იურიდიული ფირმა':'SPECIALIST LAW FIRM'),'Specialist positioning must be rendered');
  assert((page.match(/class="dlg-practice-tile-arrow"/g)||[]).length===6&&!page.includes('class="dlg-practice-entry"'),'Six direct-link editorial practice cards required');
  assert(!/founder-hologram|founder-dialog|data-founder-open/.test(page),'Removed founder presentation is still present');
@@ -40,12 +40,12 @@ for(const [page,lang] of [[home,'ka'],[englishHome,'en']]){
  assert(!page.includes('images.pexels.com')&&!page.includes('r0lodtw2w'),'No external preview or stock-image dependency');
  assert(page.includes('href="/" data-language-link="ka"')||page.includes('data-language-link="ka"'),'Georgian language link required');
  assert(page.includes('href="/en/"'),'Static English language link required');
- const ordered=['id="about"','id="expertise"','id="featured-advisory"','id="business-tools"','id="sectors"','id="georgia-business"','id="insights"','id="contact"'];assert(ordered.every((id,i)=>page.indexOf(id)>=0&&(!i||page.indexOf(ordered[i-1])<page.indexOf(id))),'Approved homepage order missing');
+ const ordered=['id="expertise"','id="about"','id="featured-advisory"','id="business-tools"','id="sectors"','id="georgia-business"','id="insights"','id="contact"'];assert(ordered.every((id,i)=>page.indexOf(id)>=0&&(!i||page.indexOf(ordered[i-1])<page.indexOf(id))),'Approved homepage order missing');
  assert(page.includes('href="https://arxiv.org/abs/2607.21345"'),'Research link missing');
  assert(page.includes('href="mailto:digitallawgeorgia@gmail.com"')&&page.includes('https://wa.me/995598451132'),'Contact links missing');
 }
 for(const slug of ['practice-collaboration','legal-technology-review']){const photo=fs.readFileSync(path.join(root,'assets/editorial/'+slug+'.jpg'));assert(photo.length>10000&&photo[0]===255&&photo[1]===216,'Invalid editorial photograph '+slug);}
-assert(englishHome.includes('Legal services')&&englishHome.includes('for digital businesses.')&&englishHome.includes('We help Georgian and international businesses manage legal risks and adopt technology responsibly.'),'English hero must be server rendered');
+assert(englishHome.includes('Legal counsel')&&englishHome.includes('for digital businesses.')&&englishHome.includes('We advise companies on software agreements, data protection and the adoption of artificial intelligence.'),'English hero must be server rendered');
 assert(home.includes('იურიდიული მომსახურება')&&home.includes('ციფრული ბიზნესისთვის.'),'Georgian hero must be server rendered');
 assert(home.includes('უსაფრთხო არხის შეთანხმებამდე'),'Default advice and enquiry privacy instructions missing');
 assert(!home.includes('LegalStepy')&&!home.includes('Sopho'),'Independent brand required');
@@ -167,7 +167,7 @@ assert(home.includes('href="/fees/"')&&englishHome.includes('href="/en/fees/"'),
 for(const prefix of ['','en/']){const contact=file(prefix+'contact/index.html');assert(contact.includes('id="contact-page-form"')&&contact.includes('id="contact-page-mailto"')&&contact.includes('id="contact-page-copy"')&&contact.includes('href="tel:+995598451132"'),'Contact form missing '+prefix);}
 assert(aboutProfile.includes('Queen Mary')&&aboutProfile.includes('Chevening')&&aboutProfile.includes('LLM with Distinction')&&!aboutProfile.includes('<strong>IAPP · AIGP</strong>'),'Founder credentials must remain on the profile');
 
-assert(!visibleHome.includes('LLM · Distinction')&&!visibleHome.includes('Chevening'),'Distinction and Chevening remain on the professional profile');
+assert(!visibleHome.includes('LLM · Distinction')&&!visibleHome.replace(/<[^>]*>/g, '').includes('Chevening'),'Distinction and Chevening remain on the professional profile');
 assert(aboutProfile.includes('https://arxiv.org/abs/2607.21345'),'Verified research missing from profile');
 
 for(const name of publicHtml){if(name.endsWith('404.html'))continue;const page=fs.readFileSync(name,'utf8').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'');if(!page.includes('<html lang="ka"'))continue;assert(!/მომსახურებ(?:ები|ების|ებს)/.test(page),'Georgian plural service wording in '+name);}
@@ -247,7 +247,7 @@ console.log('Extended commercial and client-tool checks passed; '+total+' total 
 for(const p of ['assets/resources/insight-ai-adoption.jpg','assets/resources/insight-contract-review.jpg','assets/resources/insight-data-protection.jpg']){const bytes=fs.readFileSync(path.join(root,p));assert(bytes.length>10000&&bytes[0]===255&&bytes[1]===216,'Invalid editorial image '+p);assert(home.includes('/'+p)&&englishHome.includes('/'+p),'Bilingual editorial photo missing '+p);}
 console.log('Editorial image checks passed; '+total+' total assertions.');
 
-for(const p of ['assets/editorial/human-machine.webp','assets/editorial/human-machine-small.webp']){const b=fs.readFileSync(path.join(root,p));assert(b.length>1000&&b.toString('ascii',0,4)==='RIFF'&&b.toString('ascii',8,12)==='WEBP','Invalid responsive hero image '+p);assert(home.includes('/'+p)&&englishHome.includes('/'+p),'Responsive hero image missing '+p);}
+for(const p of ['assets/profile/founder-portrait.webp','assets/profile/chevening-conference-2026.webp']){const b=fs.readFileSync(path.join(root,p));assert(b.length>1000&&b.toString('ascii',0,4)==='RIFF'&&b.toString('ascii',8,12)==='WEBP','Invalid responsive hero image '+p);assert(home.includes('/'+p)&&englishHome.includes('/'+p),'Responsive hero image missing '+p);}
 console.log('Responsive hero checks passed; '+total+' total assertions.');
 
 new vm.Script(file('dlg-resource-prompt.js'),{filename:'dlg-resource-prompt.js'});
@@ -308,7 +308,7 @@ for(const prefix of ['','en/']){
   assert((page.match(/class="dlg-practice-nav-item"/g)||[]).length===6,'Six distinct legal practice menu links required');
   for(const slug of ['ai','contracts','privacy-and-cybersecurity','digital-products-and-ip','fintech-and-financial-regulation','corporate-and-commercial'])assert(page.includes('href="'+base+'/services/'+slug+'/"'),'Practice menu route missing '+slug);
  }
- assert(!home.includes('class="dlg-firm-trust"')&&home.indexOf('id="about"')<home.indexOf('id="expertise"')&&home.includes('Queen Mary University of London')&&home.includes(prefix?'7 years':'7 წელი'),'Founder credentials must be integrated in the early firm introduction');
+ assert(!home.includes('class="dlg-firm-trust"')&&home.indexOf('id="expertise"')<home.indexOf('id="about"')&&home.includes('Queen Mary University of London')&&home.includes(prefix?'7 years':'7 წელი'),'Introduce the practices before the founder credentials');
  assert(home.includes('class="primary" href="'+base+'/contact/"'),'Primary consultation CTA missing');
  for(const page of [contact,assessment,file(prefix+'services/contracts/index.html'),file(prefix+'services/corporate-and-commercial/index.html')])assert((page.match(/class="dlg-faq-item"/g)||[]).length===4,'Four accessible engagement FAQs required');
  assert(assessment.includes('class="dlg-service-process-grid"')&&assessment.includes('class="dlg-engagement-faq"')===false&&assessment.includes('digital-section dlg-engagement-faq'),'Advisory workflow and FAQ missing');

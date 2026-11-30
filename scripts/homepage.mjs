@@ -6,31 +6,13 @@ import {internationalFeature} from './international.mjs';
 import {clientToolsUpdates,clientToolsHome} from './client-tools.mjs';
 import {transformationAssessmentFeature} from './advisory-content.mjs';
 
-const shortPractice = {
-  "ai": [
-    "AI-ის რეგულირება, რისკები და მართვა",
-    "AI regulation, risk and governance"
-  ],
-  "privacy": [
-    "მონაცემთა დამუშავება, უსაფრთხოება და ინციდენტები",
-    "Data processing, security and incidents"
-  ],
-  "contracts": [
-    "SaaS, ლიცენზირება, IT შესყიდვები და გარიგებები",
-    "SaaS, licensing, IT procurement and transactions"
-  ],
-  "products": [
-    "ციფრული პროდუქტები, ელექტრონული კომერცია და IP",
-    "Digital products, e-commerce and IP"
-  ],
-  "fintech": [
-    "ფინანსური ტექნოლოგიები, გადახდები და ვირტუალური აქტივები",
-    "Financial technology, payments and virtual assets"
-  ],
-  "corporate": [
-    "კომპანიის დაფუძნება, ინვესტიციები და იურიდიული მხარდაჭერა",
-    "Company formation, investment and ongoing counsel"
-  ]
+const practiceLabels = {
+  ai: ['ხელოვნური ინტელექტი', 'Artificial intelligence'],
+  privacy: ['მონაცემთა დაცვა', 'Data protection'],
+  contracts: ['ტექნოლოგიური ხელშეკრულებები', 'Technology contracts'],
+  products: ['ციფრული პროდუქტები და IP', 'Digital products & IP'],
+  fintech: ['ფინტექი', 'Fintech'],
+  corporate: ['კორპორაციული სამართალი', 'Corporate law']
 };
 
 const arrow = '<span aria-hidden="true">↗</span>';
@@ -55,7 +37,7 @@ function featuredAdvisory() {
     </div>
     ${transformationAssessmentFeature()}
     <div class="dlg-advisory-options">
-      ${offers.map(([url,ka,en,descKa,descEn,key],i)=>`<a class="dlg-commercial-offer" href="${url}"><div class="dlg-advisory-option-top"><svg class="dlg-advisory-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${expertiseIcons[key]}</svg><span class="dlg-advisory-index" aria-hidden="true">0${i+1}</span></div>${tr(ka,en,'h3')}${tr(descKa,descEn,'p')}<div class="dlg-advisory-benefit">${tr('სამუშაოს შედეგი','Deliverable','strong')}${tr(...advisoryOutcomes[key])}</div><span class="dlg-advisory-option-more">${tr('მომსახურების შესახებ','Explore service')}<span class="dlg-advisory-option-arrow" aria-hidden="true">↗</span></span></a>`).join('')}
+      ${offers.map(([url,ka,en,descKa,descEn,key])=>`<a class="dlg-commercial-offer" href="${url}"><div class="dlg-advisory-option-top"><svg class="dlg-advisory-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${expertiseIcons[key]}</svg></div>${tr(ka,en,'h3')}${tr(descKa,descEn,'p')}<div class="dlg-advisory-benefit">${tr('სამუშაოს შედეგი','Deliverable','strong')}${tr(...advisoryOutcomes[key])}</div><span class="dlg-advisory-option-more"><span class="dlg-advisory-option-arrow" aria-hidden="true">↗</span></span></a>`).join('')}
     </div>
     ${clientToolsHome()}
   </div>
@@ -81,8 +63,8 @@ const practiceTopics={
  corporate:[['კომპანიის დაფუძნება','Company formation'],['კომერციული გარიგებები და ინვესტიციები','Commercial transactions and investment'],['მუდმივი იურიდიული მომსახურება','Ongoing legal counsel']]
 };
 function homePractices(){
- const cards=practiceGroups.map(group=>`<a class="dlg-practice-tile" data-practice="${group.key}" href="${groupRoute(group)}"><div class="dlg-practice-tile-top"><span class="dlg-practice-tile-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${expertiseIcons[group.key]}</svg></span><span class="dlg-practice-tile-arrow" aria-hidden="true">↗</span></div><h3 class="dlg-practice-tile-title">${tr(group.name.ka,group.name.en)}</h3><ul class="dlg-practice-tile-topics">${practiceTopics[group.key].map(([ka,en])=>tr(ka,en,'li')).join('')}</ul><span class="dlg-practice-tile-more">${tr('მომსახურების შესახებ','Explore practice area')}</span></a>`).join('');
- return `<section class="section dlg-practice-showcase" id="expertise" aria-labelledby="expertise-title"><div class="wrap"><div class="section-head dlg-practice-section-head"><div>${tr('ჩვენი სპეციალიზაცია','OUR EXPERTISE','p','eyebrow')}<h2 id="expertise-title">${tr('იურიდიული მომსახურება','Legal practice areas')}</h2>${tr('სამართლებრივი მხარდაჭერა ბიზნესის ყოველდღიური საქმიანობისა და განვითარებისთვის.','Specialist legal support for business operations and growth.','p','dlg-section-description')}</div><div class="dlg-practice-head-actions">${finderTrigger('dlg-matter-finder','მომსახურების ძიება','Search services')}${link('/services/','ყველა მიმართულება','All practice areas')}</div></div><div class="dlg-practice-gallery">${cards}</div></div></section>`;
+ const cards=practiceGroups.map(group=>`<a class="dlg-practice-tile" data-practice="${group.key}" href="${groupRoute(group)}"><div class="dlg-practice-tile-top"><span class="dlg-practice-tile-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${expertiseIcons[group.key]}</svg></span><span class="dlg-practice-tile-arrow" aria-hidden="true">↗</span></div><h3 class="dlg-practice-tile-title">${tr(...practiceLabels[group.key])}</h3><ul class="dlg-practice-tile-topics">${practiceTopics[group.key].map(([ka,en])=>tr(ka,en,'li')).join('')}</ul></a>`).join('');
+ return `<section class="section dlg-practice-showcase" id="expertise" aria-labelledby="expertise-title"><div class="wrap"><div class="section-head dlg-practice-section-head"><div>${tr('პრაქტიკის სფეროები','OUR EXPERTISE','p','eyebrow')}<h2 id="expertise-title">${tr('იურიდიული მომსახურება','Legal practice areas')}</h2>${tr('შეარჩიეთ მიმართულება თქვენი სამართლებრივი საკითხის მიხედვით.','Explore the services relevant to your legal matter.','p','dlg-section-description')}</div><div class="dlg-practice-head-actions">${finderTrigger('dlg-matter-finder','მომსახურების ძიება','Search services')}${link('/services/','ყველა მიმართულება','All practice areas')}</div></div><div class="dlg-practice-gallery">${cards}</div></div></section>`;
 }
 
 function audience() {
@@ -105,19 +87,19 @@ function about(){
  return `<section class="section dlg-editorial-introduction" id="about" aria-labelledby="about-heading">
  <div class="wrap home-founder-reference">
   <div class="dlg-home-firm-copy">
-   ${tr('Digital Law Georgia-ს შესახებ','ABOUT DIGITAL LAW GEORGIA','p','eyebrow')}
-   <h2 id="about-heading">${tr('ბიზნესის სამართლებრივი პარტნიორი','Your business law partner')}</h2>
-   ${tr('Digital Law Georgia ტექნოლოგიურ და კომერციულ სამართალში სპეციალიზებული იურიდიული ფირმაა. ქართულ და საერთაშორისო კომპანიებს ვუწევთ სამართლებრივ მხარდაჭერას კომერციული გარიგებების, ტექნოლოგიური პროექტებისა და რეგულირების საკითხებზე.','Digital Law Georgia is a specialist technology and commercial law firm. We advise Georgian and international companies on commercial transactions, technology projects and regulatory matters.','p','dlg-editorial-firm-lead')}
+   ${tr('Digital Law Georgia','DIGITAL LAW GEORGIA','p','eyebrow')}
+   <h2 id="about-heading">${tr('ფირმის შესახებ','About the firm')}</h2>
+   ${tr('Digital Law Georgia ტექნოლოგიურ და კომერციულ სამართალში სპეციალიზებული იურიდიული ფირმაა თბილისში. ვმუშაობთ ქართულ და საერთაშორისო კომპანიებთან, რომლებიც ქმნიან ციფრულ პროდუქტებს, ყიდულობენ ტექნოლოგიებს ან ახალ ბაზარზე შედიან.','Digital Law Georgia is a specialist technology and commercial law firm in Tbilisi. We advise Georgian and international companies that build digital products, procure technology or enter new markets.','p','dlg-editorial-firm-lead')}
    ${tr('იურიდიულ საკითხებს თქვენი ბიზნესის სპეციფიკის გათვალისწინებით ვაფასებთ. სამუშაოს დაწყებამდე ვათანხმებთ მის ფარგლებსა და პირობებს.','We assess legal issues in the context of your business and agree the scope and terms of each engagement before work begins.','p','dlg-editorial-firm-body')}
    <div class="dlg-home-firm-principles" aria-label="ჩვენი მიდგომა" data-en-aria="Our approach">
-     <a href="/services/">${tr('სპეციალიზებული სამართლებრივი ცოდნა','Specialist legal knowledge','strong')}${arrow}</a>
-     <a href="/how-we-work/">${tr('უშუალო თანამშრომლობა','Direct collaboration','strong')}${arrow}</a>
-     <a href="/fees/">${tr('წინასწარ შეთანხმებული პირობები','Clear engagement terms','strong')}${arrow}</a>
+     <a href="/services/">${tr('პრაქტიკის სფეროები','Practice areas','strong')}${arrow}</a>
+     <a href="/how-we-work/">${tr('როგორ ვმუშაობთ','How we work','strong')}${arrow}</a>
+     <a href="/fees/">${tr('მომსახურების საფასური','Fees and terms','strong')}${arrow}</a>
    </div>
-   <div class="dlg-editorial-intro-footer">${link('/about/','ფირმის შესახებ','About the firm')}${tr('თბილისი · ქართულად და ინგლისურად','Tbilisi · Georgian and English','span','dlg-editorial-location')}</div>
+   <div class="dlg-editorial-intro-footer">${link('/about/','გაიცანით ფირმა','Meet the firm')}${tr('თბილისი · ქართულად და ინგლისურად','Tbilisi · Georgian and English','span','dlg-editorial-location')}</div>
   </div>
   <aside class="dlg-home-founder-card" aria-label="დამფუძნებელი" data-en-aria="Founder">
-   <figure class="founder-feature"><img src="/assets/profile/founder-portrait.webp" alt="ლუკა შახყულაშვილი" data-en-alt="Luka Shakhkulashvili" width="900" height="900" loading="eager" decoding="async"></figure>
+   <figure class="founder-feature"><img src="/assets/profile/chevening-conference-2026.webp" alt="ლუკა შახყულაშვილი Chevening-ის 2026 წლის კონფერენციაზე" data-en-alt="Luka Shakhkulashvili at the 2026 Chevening Conference" width="960" height="1280" loading="lazy" decoding="async"></figure>
    <div class="dlg-home-founder-copy">
     ${tr('დამფუძნებელი','FOUNDER','p','eyebrow')}
     <h3>${tr('ლუკა შახყულაშვილი','Luka Shakhkulashvili')}</h3>
