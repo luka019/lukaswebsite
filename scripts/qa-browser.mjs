@@ -59,7 +59,7 @@ try{
     check(await page.locator('.dlg-practice-head-actions .dlg-matter-finder').count()===1,'Finder belongs with legal practices');
     check(await page.locator('#engagement,.engagement-steps').count()===0,'Standalone engagement block should be absent');
     await heroPhoto.evaluate(image=>image.decode());
-    check(await heroPhoto.evaluate(image=>getComputedStyle(image).objectFit==='cover'),'Hero artwork must fill the seamless composition');
+    check(await heroPhoto.evaluate(image=>getComputedStyle(image).objectFit==='contain'),'Founder portrait must fit without cropping');
     check(await page.locator('.hero-photo').evaluate(el=>getComputedStyle(el).borderTopWidth==='0px'),'Hero artwork must not have a separate frame');
     check(await page.locator('.hero-content h1').evaluate(el=>el.scrollWidth<=el.clientWidth+1),'The Georgian headline must fit its column');
     const articleColumns=await page.locator('#insights .article-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);

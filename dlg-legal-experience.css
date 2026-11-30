@@ -1068,3 +1068,49 @@ body.resource-page .digital-site .digital-section:not(.digital-cta) { padding-bl
   body:has(.masthead) .masthead .monogram,
   body.resource-page .site-header .law-brand-monogram { font-size: 26px; }
 }
+
+/* The actual founder anchors the cover; the caption links directly to his profile. */
+body:has(.masthead) #main > .hero .hero-photo {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  background: radial-gradient(ellipse at 50% 38%, #faf7f0 8%, #e9e6dc 78%, #deddd3 100%);
+}
+body:has(.masthead) #main > .hero .hero-photo img {
+  position: static;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  object-position: center bottom;
+  mix-blend-mode: multiply;
+  padding-top: clamp(10px, 1.7vw, 24px);
+}
+.hero-photo figcaption {
+  margin: 0;
+  border-top: 1px solid #c7c3b7;
+  background: #efede6;
+  color: #153347;
+}
+.hero-photo .hero-profile-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px clamp(24px, 3.5vw, 54px);
+  text-decoration: none;
+}
+.hero-profile-link small, .hero-profile-link strong { display: block; }
+.hero-profile-link small { color: #545c5d; font-size: 12px; line-height: 1.55; }
+.hero-profile-link strong { font-size: clamp(16px, 1.45vw, 22px); font-weight: 600; line-height: 1.5; }
+.hero-profile-link:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.hero-profile-link:focus-visible { outline-offset: -4px; }
+@media (max-width: 760px) {
+  body:has(.masthead) #main > .hero .hero-photo {
+    grid-template: 1fr / 44% minmax(0, 1fr);
+    height: clamp(140px, 39vw, 205px);
+  }
+  body:has(.masthead) #main > .hero .hero-photo img { padding-top: 8px; }
+  .hero-photo figcaption { display: grid; align-content: center; border: 0; background: none; }
+  .hero-photo .hero-profile-link { gap: 8px; padding: 14px; }
+  .hero-profile-link strong { font-size: 16px; }
+}

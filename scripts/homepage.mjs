@@ -99,7 +99,7 @@ function about(){
    <div class="dlg-editorial-intro-footer">${link('/about/','გაიცანით ფირმა','Meet the firm')}${tr('თბილისი · ქართულად და ინგლისურად','Tbilisi · Georgian and English','span','dlg-editorial-location')}</div>
   </div>
   <aside class="dlg-home-founder-card" aria-label="დამფუძნებელი" data-en-aria="Founder">
-   <figure class="founder-feature"><img src="/assets/profile/founder-portrait.webp" alt="ლუკა შახყულაშვილი" data-en-alt="Luka Shakhkulashvili" width="900" height="900" loading="lazy" decoding="async"></figure>
+   <figure class="founder-feature"><img src="/assets/profile/chevening-conference-2026.webp" alt="ლუკა შახყულაშვილი Chevening-ის 2026 წლის კონფერენციაზე" data-en-alt="Luka Shakhkulashvili at the 2026 Chevening Conference" width="960" height="1280" loading="lazy" decoding="async"></figure>
    <div class="dlg-home-founder-copy">
     ${tr('დამფუძნებელი','FOUNDER','p','eyebrow')}
     <h3>${tr('ლუკა შახყულაშვილი','Luka Shakhkulashvili')}</h3>
