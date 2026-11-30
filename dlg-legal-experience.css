@@ -956,3 +956,19 @@ body.resource-page .digital-site .dlg-contact-page .dlg-contact-form :is(input,s
  #featured-advisory .dlg-advisory-options .dlg-commercial-offer:nth-child(n){padding:18px}
 }
 @media(prefers-reduced-motion:reduce){.dlg-practice-tile-arrow,body:has(.masthead) #expertise .dlg-practice-tile{transition:none!important;transform:none!important}}
+
+/* Boutique confidence band */
+body:has(.masthead) #main>.dlg-client-confidence{background:#f3f6f7;border-bottom:1px solid #d2dce3;color:#17374e}
+body:has(.masthead) .dlg-client-confidence>.dlg-confidence-inner{width:min(1240px,calc(100% - clamp(36px,8vw,112px)));max-width:none;margin:0 auto;padding:15px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;list-style:none;min-height:70px}
+body:has(.masthead) .dlg-confidence-inner>li{display:flex;align-items:center;justify-content:center;text-align:center;padding:5px clamp(12px,2vw,26px);min-width:0;font-size:clamp(12px,1.03vw,14px);font-weight:550;line-height:1.55}
+body:has(.masthead) .dlg-confidence-inner>li+li{border-inline-start:1px solid #c6d5df}
+@media(max-width:650px){
+ body:has(.masthead) .dlg-client-confidence>.dlg-confidence-inner{display:flex;flex-wrap:wrap;justify-content:center;gap:7px 0;padding:13px 0;min-height:0}
+ body:has(.masthead) .dlg-confidence-inner>li{flex:0 1 auto;padding:2px 10px;font-size:12px}
+ body:has(.masthead) .dlg-confidence-inner>li+li{border-inline-start:0}
+ body:has(.masthead) .dlg-confidence-inner>li:nth-child(2){border-inline-start:1px solid #c6d5df}
+}
+@media(max-width:400px){
+ body:has(.masthead) .dlg-confidence-inner>li{flex-basis:100%;padding:2px 0}
+ body:has(.masthead) .dlg-confidence-inner>li:nth-child(2){border-inline-start:0}
+}
