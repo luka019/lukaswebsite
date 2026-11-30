@@ -74,7 +74,7 @@ try{
     await finder.locator('input').fill('VASP');check(await finder.locator('.dlg-finder-result:visible').count()===1,'VASP search must resolve to one practice');
     check(await finder.locator('.dlg-finder-result:visible a').getAttribute('href')==='/services/virtual-assets/','VASP finder route incorrect');
     await finder.locator('[data-dlg-filter="sector"]').click();check(await finder.locator('.dlg-finder-empty').isVisible(),'Empty filtered search state missing');
-    await page.keyboard.press('Escape');check(!(await finder.isVisible()),'Escape must close legal finder');
+    await page.keyboard.press('Escape');await finder.waitFor({state:'hidden'});check(!(await finder.isVisible()),'Escape must close legal finder');
     check(await page.locator('.dlg-matter-finder').evaluate(el=>document.activeElement===el),'Finder must restore focus');
     check(await page.locator('.advisory-tabs, #advisory-heading').count()===0,'Retired homepage AI module is still present');
     check(await page.locator('.home-sector-link:visible').count()===6,'Sector links not visible');
@@ -82,7 +82,7 @@ try{
     check(await page.locator('.article h3').count()===3,'Research article titles missing');
     check(await page.locator('.founder-feature img').count()===1,'Founder portrait missing');
     check(await page.locator('.founder-dialog, .founder-hologram, [data-founder-open]').count()===0,'Removed founder presentation is still present');
-    if(width<=920){await page.locator('.menu-btn').click();check(await page.locator('.nav').isVisible(),'Mobile navigation failed');await page.locator('.menu-btn').click();}
+    if(width<=1100){await page.locator('.menu-btn').click();check(await page.locator('.nav').isVisible(),'Mobile navigation failed');await page.locator('.menu-btn').click();}
     check(await page.locator('#enquiry-form').count()===0,'No duplicate homepage enquiry form');
     const order=await page.evaluate(()=>Array.from(document.querySelectorAll('main #expertise,main #about,main #sectors,main #featured-advisory,main #business-tools,main #georgia-business,main #insights,main #contact')).map(x=>x.id));
     check(JSON.stringify(order)===JSON.stringify(['expertise','featured-advisory','business-tools','about','sectors','georgia-business','insights','contact']),'Homepage hierarchy incorrect');
@@ -91,7 +91,7 @@ try{
     check((await page.locator('html').getAttribute('lang'))==='en','English language link failed');
     check((await page.locator('h1').innerText()).replace(/\s+/g,' ').trim()==='Legal services for digital businesses.','English headline missing');
     check(await page.locator('.matter-nav a').first().getAttribute('href')==='/en/advisory/','English advisory route failed');
-    await page.locator('.dlg-matter-finder').click();await page.locator('#dlg-finder-input').fill('VASP');check(await page.locator('.dlg-finder-result:visible a').getAttribute('href')==='/en/services/virtual-assets/','English legal search route failed');await page.keyboard.press('Escape');
+    await page.locator('.dlg-matter-finder').click();await page.locator('#dlg-finder-input').fill('VASP');check(await page.locator('.dlg-finder-result:visible a').getAttribute('href')==='/en/services/virtual-assets/','English legal search route failed');await page.keyboard.press('Escape');await page.locator('#dlg-legal-finder').waitFor({state:'hidden'});
     await page.locator('[data-language-link="ka"]').click();await page.waitForURL(base+'/');
     await overflow(page,width,'/');check(errors.length===0,'Page script errors '+errors.join('; '));
     if([390,1440].includes(width))await page.screenshot({path:path.join(screenshots,'home-'+width+'.png'),fullPage:true});
@@ -103,16 +103,18 @@ try{
     const errors=[];page.on('pageerror',err=>errors.push(err.message));
     await page.goto(base+prefix+'/');
     const prompt=page.locator('#dlg-readiness-prompt');
-    await prompt.waitFor({state:'visible',timeout:14000});
+    if(width>1100){
+    await prompt.waitFor({state:'visible',timeout:22000});
     check(await prompt.locator('.dlg-prompt-service').count()===4,'Four first-visit service links required');
     check(await prompt.locator('.dlg-tool-cta').getAttribute('href')===prefix+'/advisory/','Prompt directory link language mismatch');
     check(await prompt.locator('.dlg-prompt-service').first().getAttribute('href')===prefix+'/advisory/contract-lifecycle-management/','Prompt CLM route incorrect');
     await prompt.locator('.dlg-prompt-close').click();
     check(await prompt.isHidden(),'Prompt must dismiss');
     await page.reload();
-    await page.waitForTimeout(9000);
+    await page.waitForTimeout(15500);
     check(await prompt.isHidden(),'Prompt must not repeat within a session');
-    if(width<=920)await page.locator('.menu-btn').click();
+    }else{check(await prompt.isHidden(),'Small-screen homepage must not display the suggestion');}
+    if(width<=1100)await page.locator('.menu-btn').click();
     await page.locator('[data-dlg-practice-toggle]').click();
     check(await page.locator('#dlg-practice-nav-panel').isVisible(),'Legal practice navigation did not open');
     check(await page.locator('#dlg-practice-nav-panel .dlg-practice-nav-item').count()===6,'Six legal practice links required');
@@ -122,7 +124,7 @@ try{
     check(await page.locator('#dlg-advisory-nav-panel .dlg-advisory-nav-item').count()===4,'Header must show four advisory links');
     await page.locator('[data-dlg-advisory-toggle]').press('Escape');
     check(await page.locator('#dlg-advisory-nav-panel').isHidden(),'Advisory navigation Escape failed');
-    if(width<=920)await page.locator('.menu-btn').click();
+    if(width<=1100)await page.locator('.menu-btn').click();
     await page.locator('.dlg-assessment-feature .dlg-tool-cta').click();
     await page.waitForURL(base+prefix+'/advisory/assessment/');
     const wizard=page.locator('#dlg-readiness-form');

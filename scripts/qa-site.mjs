@@ -25,7 +25,7 @@ for(const [page,lang] of [[home,'ka'],[englishHome,'en']]){
  assert((page.match(/class="home-article-media"/g)||[]).length===3,'Three editorial insight images required');
  assert(page.includes('class="founder-credentials"')&&page.includes('class="dlg-home-firm-copy"')&&page.includes('class="dlg-home-founder-card"'),'Firm and founder must be clearly distinguished');
  assert(page.includes('class="dlg-expertise-grid"')&&!page.includes('class="dlg-practice-stage"')&&page.includes('class="hero-content"')&&!page.includes('class="dlg-hero-foot"'),'Signature hero and editorial expertise grid required');
- assert(page.includes('/dlg-atlas.css?v=20261127-preferred-finish-v4')&&page.includes('/dlg-legal-experience.css?v=20261130-boutique8')&&page.includes('/dlg-legal-experience.js?v=20261130-boutique8'),'Preferred identity and interactive assets required');
+ assert(page.includes('/dlg-atlas.css?v=20261127-preferred-finish-v4')&&page.includes('/dlg-legal-experience.css?v=20261130-audit9')&&page.includes('/dlg-legal-experience.js?v=20261130-audit9'),'Preferred identity and interactive assets required');
  assert(page.includes('id="dlg-legal-finder"')&&page.includes('id="dlg-finder-title"')&&page.includes('class="dlg-brand-legal"')&&(page.match(/class="dlg-finder-result"/g)||[]).length===26,'Bilingual local legal finder and explicit law-firm identity required');
  assert(page.includes('dlg-home-firm-principles')&&page.includes('/dlg-polish.css?v=20261127-v1')&&page.includes('/dlg-polish.js?v=20261127-v1'),'Shared polish layer and firm approach missing');
  assert(page.includes('class="hero-photo"')&&page.includes('src="/assets/editorial/human-machine.webp"')&&page.includes('human-machine-small.webp 640w')&&page.includes('fetchpriority="high"'),'Responsive human and technology hero artwork required');
@@ -314,3 +314,11 @@ for(const prefix of ['','en/']){
  assert(assessment.includes('class="dlg-service-process-grid"')&&assessment.includes('class="dlg-engagement-faq"')===false&&assessment.includes('digital-section dlg-engagement-faq'),'Advisory workflow and FAQ missing');
 }
 console.log('Boutique firm navigation, content hierarchy, practice details and engagement FAQ passed; '+total+' total assertions.');
+
+for(const prefix of ['','en/']){
+ const page=file(prefix+'index.html');
+ assert(!page.includes('class="hero-location"')&&page.includes(prefix?'Tbilisi · Georgian and English':'თბილისი · ქართულად და ინგლისურად'),'Location must remain readable in firm credentials, not on photo');
+ assert((page.match(/class="dlg-advisory-benefit"/g)||[]).length===4,'Keep service outcomes after layout refinement');
+}
+assert(file('dlg-legal-experience.js').includes("dialog.addEventListener('keydown'")&&file('dlg-resource-prompt.js').includes('max-width:1100px'),'Finder keyboard handling and small-screen popup protection required');
+console.log('Visual audit follow-up, contrast, content and keyboard safeguards passed; '+total+' total assertions.');

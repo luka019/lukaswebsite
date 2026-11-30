@@ -38,7 +38,7 @@ const link = (url, ka, en, cls = 'text-link') =>
   `<a class="${cls}" href="${url}">${tr(ka, en)} ${arrow}</a>`;
 
 function firmTrust(){
- return `<section class="dlg-firm-trust" aria-label="ფირმის სპეციალიზაცია და გამოცდილება" data-en-aria="Our specialism and experience"><div class="wrap dlg-firm-trust-grid"><div class="dlg-firm-trust-intro">${tr('სპეციალიზებული იურიდიული ფირმა','Specialist law firm','strong')}${tr('ქართული და საერთაშორისო ბიზნესისთვის','For Georgian and international businesses','p')}</div><a href="/about/founder/">${tr('7 წელი','7 years','strong')}${tr('დამფუძნებლის პროფესიული გამოცდილება','Founder’s legal experience','span')}</a><a href="/about/founder/">${tr('ლონდონი','London','strong')}${tr('სპეციალიზებული იურიდიული განათლება','Specialist legal education','span')}</a><a href="/resources/">${tr('AI & Law','AI & Law','strong')}${tr('კვლევა და პროფესიული საქმიანობა','Research and legal practice','span')}</a></div></section>`;
+ return `<section class="dlg-firm-trust" aria-label="ფირმის სპეციალიზაცია და გამოცდილება" data-en-aria="Our specialism and experience"><div class="wrap dlg-firm-trust-grid"><div class="dlg-firm-trust-intro">${tr('სპეციალიზებული იურიდიული ფირმა','Specialist law firm','strong')}${tr('თბილისი · ქართულად და ინგლისურად','Tbilisi · Georgian and English','p')}</div><a href="/about/founder/">${tr('7 წელი','7 years','strong')}${tr('დამფუძნებლის პროფესიული გამოცდილება','Founder’s legal experience','span')}</a><a href="/about/founder/">${tr('ლონდონი','London','strong')}${tr('სპეციალიზებული იურიდიული განათლება','Specialist legal education','span')}</a><a href="/resources/">${tr('AI & Law','AI & Law','strong')}${tr('კვლევა და პროფესიული საქმიანობა','Research and legal practice','span')}</a></div></section>`;
 }
 
 function clientEntrances() {
@@ -64,17 +64,17 @@ function clientEntrances() {
 const advisoryOutcomes={"contracts":["ერთიანი რეესტრი და ხელშეკრულებების ვადების კონტროლი.","A central repository and renewal tracking."],"corporate":["მოწესრიგებული პროცესები და ნაკლები ხელით შესასრულებელი სამუშაო.","Clear workflows and fewer manual tasks."],"ai":["დანერგვის გეგმა და AI-ის გამოყენების წესები.","An adoption roadmap and rules for AI use."],"privacy":["შიდა პოლიტიკა, პასუხისმგებლობები და სამოქმედო გეგმა.","Internal policies, accountable owners and an action plan."]};
 function featuredAdvisory() {
  const offers=[
- ['/advisory/contract-lifecycle-management/','ხელშეკრულებების მართვის სისტემის დანერგვა','Contract Lifecycle Management (CLM)','ერთიანი პლატფორმა, ციფრული რეესტრი, დამტკიცება, ვალდებულებები და ვადები.','CLM software, central repository, approvals, obligations and renewals.','contracts'],
- ['/advisory/legal-ai-automation/','იურიდიული პროცესების გაციფრულება და ავტომატიზაცია','Legal operations & digital transformation','სამუშაო პროცესების გაუმჯობესება, დოკუმენტების ავტომატიზაცია და AI აგენტები.','Workflow redesign, document automation and AI agents.','corporate'],
- ['/advisory/ai-governance-implementation/','AI-ის დანერგვა და მართვა','AI implementation & governance','ინსტრუმენტების შერჩევა, დანერგვის გეგმა, პოლიტიკა და რისკების მართვა.','Tool selection, adoption roadmap, AI policy and risk management.','ai'],
- ['/advisory/digital-compliance/','ციფრული ბიზნესის სამართლებრივი შესაბამისობა','Digital business compliance','სამართლებრივი მოთხოვნების შეფასება, შიდა პოლიტიკა და კონტროლის მექანიზმები.','Legal requirements, internal policies and compliance controls.','privacy']
+ ['/advisory/contract-lifecycle-management/','ხელშეკრულებების მართვის სისტემის დანერგვა','Contract Lifecycle Management (CLM)','პლატფორმის შერჩევა, დანერგვა და სამუშაო პროცესების გამართვა.','Platform selection, implementation and workflow configuration.','contracts'],
+ ['/advisory/legal-ai-automation/','იურიდიული პროცესების გაციფრულება და ავტომატიზაცია','Legal operations & digital transformation','დოკუმენტების ავტომატიზაცია და AI აგენტების გამოყენება.','Document automation and AI agents.','corporate'],
+ ['/advisory/ai-governance-implementation/','AI-ის დანერგვა და მართვა','AI implementation & governance','AI ინსტრუმენტების შერჩევა და რისკების შეფასება.','AI tool selection and risk assessment.','ai'],
+ ['/advisory/digital-compliance/','ციფრული ბიზნესის სამართლებრივი შესაბამისობა','Digital business compliance','მარეგულირებელი მოთხოვნებისა და არსებული კონტროლის შეფასება.','Review regulatory requirements and existing controls.','privacy']
  ];
  return `<section class="section dlg-commercial-offers" id="featured-advisory" aria-labelledby="featured-advisory-title">
   <div class="wrap dlg-advisory-layout">
     <div class="dlg-advisory-intro">
       ${tr('საკონსულტაციო მომსახურება','SPECIALIST ADVISORY','p','dlg-advisory-kicker')}
       <h2 id="featured-advisory-title">${tr('AI და ციფრული ტრანსფორმაცია','AI & digital transformation')}</h2>
-      ${tr('კომპანიებს ვეხმარებით ტექნოლოგიების დანერგვაში, სამუშაო პროცესების გაუმჯობესებასა და სამართლებრივი მოთხოვნების შესრულებისთვის საჭირო წესების შემუშავებაში.','We help companies implement technology, improve workflows and establish controls to address legal requirements.','p','dlg-advisory-lead')}
+      ${tr('იურიდიული პროცესების გაუმჯობესება, ტექნოლოგიების დანერგვა და სამართლებრივი რისკების მართვა.','Improve legal operations, implement technology and manage legal risk.','p','dlg-advisory-lead')}
       ${link('/advisory/','ყველა მიმართულება','All advisory services','dlg-advisory-all')}
     </div>
     ${transformationAssessmentFeature()}
@@ -101,7 +101,7 @@ function homePractices() {
     <div class="dlg-expertise-card-body"><h3>${tr(group.name.ka,group.name.en)}</h3>${tr(shortPractice[group.key][0],shortPractice[group.key][1],'p')}</div>
     <div class="dlg-expertise-card-foot">${tr('ვრცლად','Explore practice')}</div>
   </a>`).join('');
-  return `<section class="section" id="expertise" aria-labelledby="expertise-title"><div class="wrap"><div class="section-head dlg-expertise-head"><div><h2 id="expertise-title">${tr('იურიდიული მომსახურება','Legal practice areas')}</h2>${tr('სპეციალიზებული სამართლებრივი მხარდაჭერა ბიზნესის ყოველდღიური საქმიანობისა და განვითარებისათვის.','Specialist legal support for business operations and growth.','p','dlg-section-description')}</div>${link('/services/','ყველა მიმართულება','All practice areas')}</div><div class="dlg-expertise-grid">${cards}</div></div></section>`;
+  return `<section class="section" id="expertise" aria-labelledby="expertise-title"><div class="wrap"><div class="section-head dlg-expertise-head"><div><h2 id="expertise-title">${tr('იურიდიული მომსახურება','Legal practice areas')}</h2>${tr('სამართლებრივი მხარდაჭერა ბიზნესის ყოველდღიური საქმიანობისა და განვითარებისთვის.','Specialist legal support for business operations and growth.','p','dlg-section-description')}</div>${link('/services/','ყველა მიმართულება','All practice areas')}</div><div class="dlg-expertise-grid">${cards}</div></div></section>`;
 }
 
 function audience() {
@@ -124,10 +124,9 @@ function about() {
     <div class="wrap home-founder-reference">
       <div class="dlg-home-firm-copy">
         ${tr('ჩვენ შესახებ','ABOUT THE FIRM','p','eyebrow')}
-        <h2 id="about-heading">${tr('სამართალი. ბიზნესი. ტექნოლოგიები.','Law. Business. Technology.')}</h2>
-        ${tr('Digital Law Georgia ტექნოლოგიურ და კომერციულ სამართალში სპეციალიზებული იურიდიული ფირმაა. სამართლებრივ საკითხებს ვაფასებთ თქვენი ბიზნესმოდელის, ტექნოლოგიებისა და კომერციული მიზნების გათვალისწინებით.','Digital Law Georgia is a specialist technology and commercial law firm. We consider legal matters in the context of your business model, technology and commercial objectives.','p','dlg-home-firm-lead')}
-        ${tr('კლიენტებთან უშუალოდ ვთანამშრომლობთ და სამუშაოს მოცულობას წინასწარ ვათანხმებთ.','We work directly with clients and agree the scope before work begins.','p','dlg-home-firm-lead')}
-        <div class="inline-links">${link('/about/','ვრცლად ფირმის შესახებ','About the firm')}${link('/about/founder/','გამოცდილება და კვალიფიკაცია','Experience and qualifications')}</div>
+        <h2 id="about-heading">${tr('Digital Law Georgia','Digital Law Georgia')}</h2>
+        ${tr('Digital Law Georgia ტექნოლოგიურ და კომერციულ სამართალში სპეციალიზებული იურიდიული ფირმაა. სამართლებრივ საკითხებს თქვენი ბიზნესის სპეციფიკისა და კომერციული მიზნების გათვალისწინებით ვაფასებთ.','Digital Law Georgia is a specialist technology and commercial law firm. We consider legal matters in the context of your business and commercial objectives.','p','dlg-home-firm-lead')}
+        <div class="inline-links">${link('/about/','ვრცლად ფირმის შესახებ','About the firm')}</div>
         <div class="dlg-home-firm-principles" aria-label="ჩვენი მიდგომა" data-en-aria="Our approach">
           <a href="/services/"><span class="dlg-firm-principle-index" aria-hidden="true">01</span>${tr('სპეციალიზებული ცოდნა','Specialist expertise','strong')}${arrow}</a>
           <a href="/how-we-work/"><span class="dlg-firm-principle-index" aria-hidden="true">02</span>${tr('უშუალო თანამშრომლობა','Direct collaboration','strong')}${arrow}</a>
@@ -136,7 +135,7 @@ function about() {
       </div>
       <div class="dlg-home-founder-card">
         <figure class="founder-feature"><img src="/assets/profile/founder-portrait.webp" alt="ლუკა შახყულაშვილი" data-en-alt="Luka Shakhkulashvili" width="900" height="900" loading="lazy" decoding="async"></figure>
-        <div class="dlg-home-founder-copy">${tr('დამფუძნებელი','Founder','p','eyebrow')}<h3>${tr('ლუკა შახყულაშვილი','Luka Shakhkulashvili')}</h3>${tr('ტექნოლოგიური და კომერციული სამართლის იურისტი','Technology and commercial lawyer','p','founder-role')}<div class="founder-credentials">${tr('შვიდწლიანი იურიდიული გამოცდილება კერძო და საჯარო სექტორში.','Seven years of legal experience in the private and public sectors.','p')}${tr('ტექნოლოგიური სამართლის მაგისტრი (ლონდონი) და ხელოვნური ინტელექტის რეგულირების შესახებ სამეცნიერო ნაშრომის თანაავტორი.','London-trained technology law LLM graduate and co-author of research on AI regulation.','p')}</div>${link('/about/founder/','პროფესიული პროფილი','Professional profile')}</div>
+        <div class="dlg-home-founder-copy">${tr('დამფუძნებელი','Founder','p','eyebrow')}<h3>${tr('ლუკა შახყულაშვილი','Luka Shakhkulashvili')}</h3>${tr('ტექნოლოგიური და კომერციული სამართლის იურისტი','Technology and commercial lawyer','p','founder-role')}<div class="founder-credentials">${tr('გამოცდილება კერძო და საჯარო სექტორში.','Legal experience in the private and public sectors.','p')}${tr('ტექნოლოგიური სამართლის მაგისტრი და AI-ის რეგულირების შესახებ კვლევის თანაავტორი.','Technology law LLM graduate and co-author of research on AI regulation.','p')}</div>${link('/about/founder/','პროფესიული პროფილი','Professional profile')}</div>
       </div>
     </div>
   </section>`;
