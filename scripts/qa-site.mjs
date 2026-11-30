@@ -331,3 +331,28 @@ console.log('Editorial homepage architecture, concrete service scope and no dupl
 
 for(const prefix of ['','en/']){const landing=file(prefix+'index.html'),profile=file(prefix+'about/founder/index.html');assert((landing.match(/class="dlg-firm-positioning"/g)||[]).length===1&&!landing.includes('class="dlg-client-confidence"'),'One firm positioning band');const positioning=landing.match(/<section class="dlg-firm-positioning"[\s\S]*?<\/section>/)?.[0]||'';assert(positioning.includes('Georgian legal expertise. International perspective. Technology specialism.')&&!positioning.includes('Queen Mary')&&!positioning.includes('7 years')&&!positioning.includes('7 წელი'),'Firm positioning must remain separate from founder credentials');assert(landing.includes('id="client-journey"')&&landing.indexOf('id="client-journey"')<landing.indexOf('id="contact"'),'Clear engagement process before contact');assert(profile.includes('class="dlg-profile-key-facts"')&&profile.includes('BDO Georgia')&&profile.includes('class="dlg-profile-period"'),'Founder career and credentials must be concrete');assert(profile.includes('id="research"')&&profile.includes('https://arxiv.org/abs/2607.21345'),'Research must have a verifiable link');assert(profile.includes('AI Governance Professional (AIGP)')&&!profile.includes('AIGP Certified'),'Training is not certification');}
 console.log('Firm positioning, founder profile and client journey checks passed; '+total+' total assertions.');
+
+/* Shared design system and real internal navigation, not screenshot-only placeholders. */
+const editorialCSS=file('dlg-design-system.css');
+assert(editorialCSS.includes('--dl-font:')&&editorialCSS.includes('noto-georgian.woff2')&&editorialCSS.includes('--dl-navy:#17374e'),'Shared bilingual typography and brand tokens required');
+assert(editorialCSS.includes('prefers-reduced-motion:reduce')&&editorialCSS.includes('focus-visible'),'Keyboard focus and reduced-motion support required');
+const templatePaths=['index.html','about/index.html','about/founder/index.html','services/index.html','resources/index.html','contact/index.html'];
+const serviceExamples=['services/contracts/index.html','services/ai/index.html','services/data-protection/index.html','services/corporate-and-commercial/index.html','services/ongoing-legal-support/index.html','advisory/ai-governance-implementation/index.html','advisory/contract-lifecycle-management/index.html','advisory/legal-ai-transformation-assessment/index.html'];
+for(const prefix of ['','en/']){
+ for(const p of [...templatePaths,...serviceExamples]){
+  const page=file(prefix+p);
+  assert(page.includes('/dlg-design-system.css?v=20261201-01'),'Shared design system missing '+prefix+p);
+ }
+ for(const p of serviceExamples){
+  const page=file(prefix+p);
+  assert(page.includes('class="dlg-detail-contents"')&&page.includes('class="dlg-detail-article"')&&page.includes('dlg-detail-layout'),'Editorial service page layout missing '+prefix+p);
+  const toc=page.match(/<nav class="dlg-detail-contents"[\s\S]*?<\/nav>/)?.[0]||'';
+  const anchors=[...toc.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]);
+  assert(anchors.length>=2&&new Set(anchors).size===anchors.length,'Service contents must link to unique real sections '+prefix+p);
+  for(const id of anchors)assert(page.includes('id="'+id+'"'),'Broken service contents anchor '+prefix+p+'#'+id);
+  assert(page.includes('class="dlg-detail-hero-action"')&&page.includes('class="dlg-detail-action"'),'Visible consultation routes missing '+prefix+p);
+  const image=page.match(/--dl-detail-photo:url\('([^']+)'\)/)?.[1];
+  assert(image&&fs.existsSync(path.join(root,image.slice(1))),'Contextual banner photograph missing '+prefix+p);
+ }
+}
+console.log('Shared design system, service page navigation and contextual photography checks passed; '+total+' total assertions.');
