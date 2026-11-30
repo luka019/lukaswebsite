@@ -50,7 +50,7 @@ function featuredAdvisory() {
     <div class="dlg-advisory-intro">
       ${tr('საკონსულტაციო მომსახურება','SPECIALIST ADVISORY','p','dlg-advisory-kicker')}
       <h2 id="featured-advisory-title">${tr('AI და ციფრული ტრანსფორმაცია','AI & digital transformation')}</h2>
-      ${tr('იურიდიული პროცესების გაუმჯობესება, ტექნოლოგიების დანერგვა და სამართლებრივი რისკების მართვა.','Improve legal operations, implement technology and manage legal risk.','p','dlg-advisory-lead')}
+      ${tr('ვაერთიანებთ იურიდიულ და ტექნოლოგიურ ცოდნას ბიზნესპროცესების გასაუმჯობესებლად.','We combine legal and technology expertise to improve business processes.','p','dlg-advisory-lead')}
       ${link('/advisory/','ყველა მიმართულება','All advisory services','dlg-advisory-all')}
     </div>
     ${transformationAssessmentFeature()}
@@ -81,8 +81,8 @@ const practiceTopics={
  corporate:[['კომპანიის დაფუძნება','Company formation'],['კომერციული გარიგებები და ინვესტიციები','Commercial transactions and investment'],['მუდმივი იურიდიული მომსახურება','Ongoing legal counsel']]
 };
 function homePractices(){
- const cards=practiceGroups.map(group=>`<a class="dlg-practice-tile" data-practice="${group.key}" href="${groupRoute(group)}"><div class="dlg-practice-tile-top"><span class="dlg-practice-tile-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${expertiseIcons[group.key]}</svg></span><span class="dlg-practice-tile-arrow" aria-hidden="true">↗</span></div><h3 class="dlg-practice-tile-title">${tr(group.name.ka,group.name.en)}</h3><ul class="dlg-practice-tile-topics">${practiceTopics[group.key].map(([ka,en])=>tr(ka,en,'li')).join('')}</ul><span class="dlg-practice-tile-more">${tr('მომსახურების შესახებ','Explore practice area')}</span></a>`).join('');
- return `<section class="section dlg-practice-showcase" id="expertise" aria-labelledby="expertise-title"><div class="wrap"><div class="section-head dlg-practice-section-head"><div>${tr('ჩვენი სპეციალიზაცია','OUR EXPERTISE','p','eyebrow')}<h2 id="expertise-title">${tr('იურიდიული მომსახურება','Legal practice areas')}</h2>${tr('სამართლებრივი მხარდაჭერა ბიზნესის ყოველდღიური საქმიანობისა და განვითარებისთვის.','Specialist legal support for business operations and growth.','p','dlg-section-description')}</div><div class="dlg-practice-head-actions">${finderTrigger('dlg-matter-finder','მომსახურების ძიება','Search services')}${link('/services/','ყველა მიმართულება','All practice areas')}</div></div><div class="dlg-practice-gallery">${cards}</div></div></section>`;
+ const cards=practiceGroups.map(group=>`<a class="dlg-practice-tile" data-practice="${group.key}" href="${groupRoute(group)}"><div class="dlg-practice-tile-top"><span class="dlg-practice-tile-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${expertiseIcons[group.key]}</svg></span><span class="dlg-practice-tile-arrow" aria-hidden="true">↗</span></div><h3 class="dlg-practice-tile-title">${tr(group.name.ka,group.name.en)}</h3><p class="dlg-practice-tile-topics">${tr(...shortPractice[group.key])}</p><span class="dlg-practice-tile-more">${tr('მომსახურების შესახებ','Explore practice area')}</span></a>`).join('');
+ return `<section class="section dlg-practice-showcase" id="expertise" aria-labelledby="expertise-title"><div class="wrap"><div class="section-head dlg-practice-section-head"><div>${tr('ჩვენი სპეციალიზაცია','OUR EXPERTISE','p','eyebrow')}<h2 id="expertise-title">${tr('იურიდიული მომსახურება','Legal practice areas')}</h2>${tr('სამართლებრივი მხარდაჭერა თქვენი ბიზნესის ყველა მნიშვნელოვან ეტაპზე.','Specialist legal support for business operations and growth.','p','dlg-section-description')}</div><div class="dlg-practice-head-actions">${finderTrigger('dlg-matter-finder','მომსახურების ძიება','Search services')}${link('/services/','ყველა მიმართულება','All practice areas')}</div></div><div class="dlg-practice-gallery">${cards}</div></div></section>`;
 }
 
 function audience() {
@@ -107,8 +107,8 @@ function about(){
   <div class="dlg-home-firm-copy">
    ${tr('Digital Law Georgia-ს შესახებ','ABOUT DIGITAL LAW GEORGIA','p','eyebrow')}
    <h2 id="about-heading">${tr('სამართლებრივი ცოდნა. ტექნოლოგიური ხედვა.','Legal expertise. Technology insight.')}</h2>
-   ${tr('Digital Law Georgia ტექნოლოგიურ და კომერციულ სამართალში სპეციალიზებული იურიდიული ფირმაა. ქართულ და საერთაშორისო კომპანიებს ვეხმარებით სამართლებრივად გამართული ბიზნესგადაწყვეტილებების მიღებაში.','Digital Law Georgia is a specialist technology and commercial law firm. We help Georgian and international businesses make sound legal decisions.','p','dlg-editorial-firm-lead')}
-   ${tr('ვაფასებთ სამართლებრივ რისკებს, ვთავაზობთ ბიზნესს ალტერნატივებს და ვგეგმავთ კონკრეტულ ნაბიჯებს.','We assess legal risks, explain alternatives and identify concrete next steps.','p','dlg-editorial-firm-body')}
+   ${tr('Digital Law Georgia ტექნოლოგიურ და კომერციულ სამართალში სპეციალიზებული იურიდიული ფირმაა. ქართულ და საერთაშორისო კომპანიებს ვეხმარებით სამართლებრივი რისკების შეფასებასა და ბიზნესის განვითარებაში.','Digital Law Georgia is a specialist technology and commercial law firm. We help Georgian and international businesses make sound legal decisions.','p','dlg-editorial-firm-lead')}
+   ${tr('ჩვენი რჩევები ეფუძნება თქვენი ბიზნესის მიზნებს, ტექნოლოგიურ სპეციფიკასა და მოქმედ კანონმდებლობას.','Our advice reflects your business objectives, technology and the applicable law.','p','dlg-editorial-firm-body')}
    <div class="dlg-home-firm-principles" aria-label="ჩვენი მიდგომა" data-en-aria="Our approach">
      <a href="/services/">${tr('ტექნოლოგიური სპეციალიზაცია','Technology specialism','strong')}${arrow}</a>
      <a href="/how-we-work/">${tr('დამფუძნებლის უშუალო ჩართულობა','Direct founder involvement','strong')}${arrow}</a>

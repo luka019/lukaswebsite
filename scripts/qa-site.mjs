@@ -341,7 +341,7 @@ const serviceExamples=['services/contracts/index.html','services/ai/index.html',
 for(const prefix of ['','en/']){
  for(const p of [...templatePaths,...serviceExamples]){
   const page=file(prefix+p);
-  assert(page.includes('/dlg-design-system.css?v=20261201-01'),'Shared design system missing '+prefix+p);
+  assert(page.includes('/dlg-design-system.css?v=20261201-premium02'),'Shared design system missing '+prefix+p);
  }
  for(const p of serviceExamples){
   const page=file(prefix+p);
@@ -359,3 +359,7 @@ console.log('Shared design system, service page navigation and contextual photog
 
 for(const prefix of ['','en/']){const landing=file(prefix+'index.html');const offers=[...landing.matchAll(/<div class="dlg-advisory-benefit">([\s\S]*?)<\/div>/g)];assert(offers.length===4&&offers.every(m=>!m[1].includes('<strong')),'Each homepage advisory card should communicate one outcome without a repeated label');}
 console.log('Concise homepage card content checks passed; '+total+' total assertions.');
+
+assert(fs.existsSync(path.join(root,"assets/noto-serif-georgian.ttf"))&&fs.existsSync(path.join(root,"assets/noto-serif-georgian-OFL.txt")),"Local Georgian display font and open licence required");
+assert(editorialCSS.includes("DLGDisplayGeo")&&editorialCSS.includes("noto-serif-georgian.ttf"),"Editorial display font must be wired");
+console.log("Georgian display typography passed; "+total+" total assertions.");
