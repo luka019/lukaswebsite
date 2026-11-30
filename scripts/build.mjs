@@ -12,7 +12,7 @@ import {parentsFor} from './site-architecture.mjs';
 import {generateResourceCovers} from './generate-resource-covers.mjs';
 import path from 'node:path';
 import {validateResources,renderBody,esc,topics,formats} from '../resources/resource-model.mjs';
-const publicAssets='<script src="/dlg-client-tools.js?v=20261128-ui4" defer></script><link rel="stylesheet" href="/dlg-client-tools.css?v=20261128-tools2"><link rel="stylesheet" href="/dlg-public.css?v=20261127-specialist"><link rel="stylesheet" href="/dlg-polish.css?v=20261127-v1"><link rel="stylesheet" href="/dlg-atlas.css?v=20261127-preferred-finish-v4"><link rel="stylesheet" href="/dlg-legal-experience.css?v=20261130-editorial11"><script src="/dlg-legal-experience.js?v=20261130-audit10" defer></script><script src="/dlg-atlas.js?v=20261127-directory-v3" defer></script><script src="/dlg-polish.js?v=20261127-v1" defer></script><script src="/dlg-language.js?v=20261126-qa" defer></script>';
+const publicAssets='<script src="/dlg-client-tools.js?v=20261128-ui4" defer></script><link rel="stylesheet" href="/dlg-client-tools.css?v=20261128-tools2"><link rel="stylesheet" href="/dlg-public.css?v=20261127-specialist"><link rel="stylesheet" href="/dlg-polish.css?v=20261127-v1"><link rel="stylesheet" href="/dlg-atlas.css?v=20261127-preferred-finish-v4"><link rel="stylesheet" href="/dlg-legal-experience.css?v=20261130-studio"><script src="/dlg-legal-experience.js?v=20261130-audit10" defer></script><script src="/dlg-atlas.js?v=20261127-directory-v3" defer></script><script src="/dlg-polish.js?v=20261127-v1" defer></script><script src="/dlg-language.js?v=20261126-qa" defer></script>';
 const out=process.env.SITE_OUTPUT||'dist';
 const siteUrl=(process.env.SITE_URL||'https://lukaswebsite.vercel.app').replace(/\/+$/,'');
 if(!['dist','test-dist'].includes(out))throw new Error('Unsupported output directory');
@@ -59,7 +59,7 @@ function shell({title,title_en,summary,summary_en,url,content,image='',article=f
  const trail=url==='/'||url==='/404.html'?'':`<nav class="dlg-breadcrumb container" aria-label="გვერდის მდებარეობა" data-en-aria="Breadcrumb"><ol>${parentsFor(url).map(({url,name})=>`<li><a href="${url}" data-site-link ${tr(name.ka,name.en)}>${esc(name.ka)}</a></li>`).join('')}<li><span aria-current="page" ${tr(title,title_en||title)}>${esc(title)}</span></li></ol></nav>`;
 
  const canonical=siteUrl+url;
- const imageUrl=image&&!image.endsWith('.svg')?(image.startsWith('/')?siteUrl+image:image):siteUrl+'/assets/editorial/human-machine.webp';
+ const imageUrl=image&&!image.endsWith('.svg')?(image.startsWith('/')?siteUrl+image:image):siteUrl+'/assets/editorial/dlg-law-and-technology.webp';
  const articleImages=article&&image&&image.endsWith('.png')?[imageUrl,imageUrl.replace(/\.png$/, '-4x3.png'),imageUrl.replace(/\.png$/, '-1x1.png')]:[imageUrl];
  const keywords=termsFor(url);
  const robots=noindex?'noindex,nofollow':'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1';
