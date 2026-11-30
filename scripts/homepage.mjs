@@ -106,13 +106,13 @@ function about(){
  <div class="wrap home-founder-reference">
   <div class="dlg-home-firm-copy">
    ${tr('Digital Law Georgia-ს შესახებ','ABOUT DIGITAL LAW GEORGIA','p','eyebrow')}
-   <h2 id="about-heading">${tr('ბიზნესის სამართლებრივი პარტნიორი','Your business law partner')}</h2>
-   ${tr('Digital Law Georgia ტექნოლოგიურ და კომერციულ სამართალში სპეციალიზებული იურიდიული ფირმაა. ქართულ და საერთაშორისო კომპანიებს ვუწევთ სამართლებრივ მხარდაჭერას კომერციული გარიგებების, ტექნოლოგიური პროექტებისა და რეგულირების საკითხებზე.','Digital Law Georgia is a specialist technology and commercial law firm. We advise Georgian and international companies on commercial transactions, technology projects and regulatory matters.','p','dlg-editorial-firm-lead')}
-   ${tr('იურიდიულ საკითხებს თქვენი ბიზნესის სპეციფიკის გათვალისწინებით ვაფასებთ. სამუშაოს დაწყებამდე ვათანხმებთ მის ფარგლებსა და პირობებს.','We assess legal issues in the context of your business and agree the scope and terms of each engagement before work begins.','p','dlg-editorial-firm-body')}
+   <h2 id="about-heading">${tr('სამართლებრივი ცოდნა. ტექნოლოგიური ხედვა.','Legal expertise. Technology insight.')}</h2>
+   ${tr('Digital Law Georgia ტექნოლოგიურ და კომერციულ სამართალში სპეციალიზებული იურიდიული ფირმაა. ვაერთიანებთ საქართველოს სამართლის პრაქტიკულ ცოდნას, საერთაშორისო განათლებასა და ტექნოლოგიების მუშაობის გაგებას, რათა ბიზნესმა სამართლებრივად გამართული გადაწყვეტილებები მიიღოს.','Digital Law Georgia is a specialist technology and commercial law firm. We combine practical knowledge of Georgian law, international education and an understanding of technology to help businesses make sound legal decisions.','p','dlg-editorial-firm-lead')}
+   ${tr('ჩვენი ამოცანაა, სამართლებრივი მოთხოვნები ბიზნესისთვის გასაგებ და პრაქტიკულ გადაწყვეტილებებად ვაქციოთ. ვაფასებთ რისკებს, განვიხილავთ ალტერნატივებს და ვგეგმავთ კონკრეტულ ნაბიჯებს.','We turn legal requirements into practical decisions for businesses. We assess risks, explain alternatives and identify concrete next steps.','p','dlg-editorial-firm-body')}
    <div class="dlg-home-firm-principles" aria-label="ჩვენი მიდგომა" data-en-aria="Our approach">
-     <a href="/services/">${tr('სპეციალიზებული სამართლებრივი ცოდნა','Specialist legal knowledge','strong')}${arrow}</a>
-     <a href="/how-we-work/">${tr('უშუალო თანამშრომლობა','Direct collaboration','strong')}${arrow}</a>
-     <a href="/fees/">${tr('წინასწარ შეთანხმებული პირობები','Clear engagement terms','strong')}${arrow}</a>
+     <a href="/services/">${tr('ტექნოლოგიური სპეციალიზაცია','Technology specialism','strong')}${arrow}</a>
+     <a href="/how-we-work/">${tr('დამფუძნებლის უშუალო ჩართულობა','Direct founder involvement','strong')}${arrow}</a>
+     <a href="/fees/">${tr('მკაფიო პირობები და პასუხისმგებლობები','Clear terms and responsibilities','strong')}${arrow}</a>
    </div>
    <div class="dlg-editorial-intro-footer">${link('/about/','ფირმის შესახებ','About the firm')}${tr('თბილისი · ქართულად და ინგლისურად','Tbilisi · Georgian and English','span','dlg-editorial-location')}</div>
   </div>
@@ -122,10 +122,11 @@ function about(){
     ${tr('დამფუძნებელი','FOUNDER','p','eyebrow')}
     <h3>${tr('ლუკა შახყულაშვილი','Luka Shakhkulashvili')}</h3>
     ${tr('ტექნოლოგიური და კომერციული სამართლის იურისტი','Technology and commercial lawyer','p','founder-role')}
+    ${tr('ჩემი პროფესიული საქმიანობა აერთიანებს იურიდიულ პრაქტიკას, ხელოვნური ინტელექტის რეგულირების კვლევასა და სამართლის ტექნოლოგიების განვითარებას.','My professional work combines legal practice, research into AI regulation and the development of legal technology.','p','dlg-founder-statement')}
     <div class="founder-credentials">
-     <div class="dlg-founder-fact"><strong>${tr('7 წელი','7 years')}</strong>${tr('პროფესიული გამოცდილება კერძო და საჯარო სექტორში','Legal experience in the private and public sectors','p')}</div>
-     <div class="dlg-founder-fact"><strong>Queen Mary University of London</strong>${tr('ტექნოლოგიების, მედიისა და ტელეკომუნიკაციების სამართლის მაგისტრი','LLM in Technology, Media and Telecommunications Law','p')}</div>
-     <div class="dlg-founder-fact"><strong>${tr('AI-ის რეგულირება','AI regulation')}</strong>${tr('ავტონომიური და აგენტური AI-ის რეგულირების შესახებ კვლევის თანაავტორი','Co-author of research on autonomous and agentic AI regulation','p')}</div>
+     <div class="dlg-founder-fact"><strong>BDO Georgia</strong>${tr('კომერციული და კორპორაციული სამართლის პრაქტიკა','Commercial and corporate law practice','p')}</div>
+     <div class="dlg-founder-fact"><strong>Queen Mary University of London</strong>${tr('ტექნოლოგიების, მედიისა და ტელეკომუნიკაციების სამართლის მაგისტრი წარჩინებით','LLM in Technology, Media and Telecommunications Law with Distinction','p')}</div>
+     <div class="dlg-founder-fact"><strong>IAPP</strong>${tr('დასრულებული AI Governance Professional (AIGP) სასწავლო პროგრამა','Completed AI Governance Professional (AIGP) training','p')}</div>
     </div>
     ${link('/about/founder/','სრული პროფესიული პროფილი','Full professional profile')}
    </div>
@@ -155,11 +156,21 @@ function insights(rows) {
   </section>`;
 }
 
+
+function clientJourney(){
+ const steps=[
+ ['01','გავეცნოთ თქვენს საკითხს','Understand your matter','პირველ შეხვედრაზე განვიხილავთ თქვენს მიზანს, სამართლებრივ საკითხებსა და ბიზნესის საჭიროებებს.','At the initial meeting, we discuss your objectives, legal issues and business needs.'],
+ ['02','შევათანხმოთ სამუშაოს ფარგლები','Agree the scope','წინასწარ განვსაზღვრავთ სამუშაოს მოცულობას, მოსალოდნელ შედეგს, ვადებსა და ანაზღაურებას.','We agree the scope, expected deliverables, timing and fees before work begins.'],
+ ['03','მივიღოთ პრაქტიკული გადაწყვეტილება','Move towards a practical solution','მიიღებთ სამართლებრივ ანალიზს, რისკების შეფასებას და თქვენი საკითხისთვის შესაბამის რეკომენდაციებს ან დოკუმენტებს.','You receive legal analysis, a risk assessment and recommendations or documents tailored to your matter.']
+ ];
+ return `<section class="section dlg-client-journey" id="client-journey" aria-labelledby="client-journey-title"><div class="wrap dlg-journey-layout"><div class="dlg-journey-intro">${tr('თანამშრომლობის პროცესი','WORKING WITH US','p','eyebrow')}<h2 id="client-journey-title">${tr('მკაფიო პროცესი. პრაქტიკული შედეგი.','A clear process. Practical outcomes.')}</h2>${tr('იცოდეთ, როგორ ვმუშაობთ, რაზე ვთანხმდებით და რა შედეგს უნდა ელოდოთ თანამშრომლობისგან.','Know how we work, what we agree and what you can expect from the engagement.','p','dlg-journey-lead')}${link('/how-we-work/','ჩვენი სამუშაო მიდგომა','How we work')}</div><ol class="dlg-journey-steps">${steps.map(([n,ka,en,descKa,descEn])=>`<li><span class="dlg-journey-number" aria-hidden="true">${n}</span><div>${tr(ka,en,'h3')}${tr(descKa,descEn,'p')}</div></li>`).join('')}</ol></div></section>`;
+}
+
 export function renderHomepage(source, rows) {
   return source.replace('<!-- home-practices -->', homePractices())
     .replace('<!-- international-feature -->', internationalFeature())
     .replace('<!-- home-sectors -->', audience())
     .replace('<!-- home-founder -->', about())
     .replace('<!-- home-engagement -->', featuredAdvisory())
-    .replace('<!-- home-insights -->', insights(rows));
+    .replace('<!-- home-insights -->', insights(rows)+clientJourney());
 }
