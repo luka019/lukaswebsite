@@ -14,6 +14,38 @@ const btn=(url,ka,en,secondary=false)=>`<a href="${url}" class="button ${seconda
 const publicLabels={"AI GOVERNANCE":"AI-ის მართვა","LEGALTECH":"იურიდიული ტექნოლოგიები","ABOUT THE PRACTICE":"ჩვენ შესახებ","CONTACT": "კონტაქტი", "YOUR OUTPUT": "შედეგი", "OUR EXPERTISE": "მომსახურება", "ONGOING SUPPORT": "მუდმივი მხარდაჭერა", "FOCUSED ENGAGEMENTS": "კონკრეტული ამოცანები", "DLG / SOLUTION": "DLG / მომსახურება", "PRODUCT SCOPE EXPLORER": "პროდუქტის სამართლებრივი საკითხები", "THE DLG DELIVERY SYSTEM": "სამუშაო პროცესი", "YOUR STARTING POINT": "საწყისი ნაბიჯი", "START HERE": "დაიწყეთ აქ", "BOUNDARIES": "მომსახურების ფარგლები", "BUSINESS CONTEXT": "ბიზნესის სპეციფიკა", "COMMUNICATION": "კომუნიკაცია", "DELIVERY": "შესრულება", "ENGAGEMENT": "თანამშრომლობა", "SCOPE": "სამუშაოს მოცულობა", "SOLUTIONS": "გადაწყვეტილებები", "EXPERTISE": "სპეციალიზაცია", "INDUSTRIES": "სექტორები", "INSIGHTS": "რესურსები", "PRODUCT": "პროდუქტი", "FINANCE": "ფინტექი", "DIGITAL ASSETS": "ვირტუალური აქტივები", "AI": "AI", "PRIVACY": "მონაცემთა დაცვა", "CONTRACTS": "ხელშეკრულებები", "PLATFORMS": "პლატფორმები", "DIGITAL RISK": "ციფრული რისკები", "CROSS-BORDER": "საერთაშორისო საქმიანობა", "IP + TECH ASSETS": "ინტელექტუალური საკუთრება", "STARTUPS": "სტარტაპები"};
 const labelText=label=>{const parts=label.split(" / "); const key=parts.at(-1); return t([...parts.slice(0,-1),publicLabels[key]||key].join(" / "),label);};
 const heading=(label,ka,en,copy='',copyEn='')=>`<div class="digital-heading"><p class="eyebrow">${labelText(label)}</p>${t(ka,en,'h2')}${copy?t(copy,copyEn,'p'):''}</div>`;
+// Shared editorial composition for individual service and sector pages.
+function detailComposition(url,content){
+ if(!/^\/(?:services|advisory|solutions|business\/sectors)\/[^/]+\/$/.test(url))return content;
+ const sectionPattern=/<section class="(digital-section(?: dlg-area-detail)?)"><div class="container service-layout"><div>([\s\S]*?)<\/div>(<aside class="(?:deliverable-card|dlg-expert-contact)[^"]*">[\s\S]*?<\/aside>)<\/div><\/section>/;
+ const match=content.match(sectionPattern);
+ if(!match)return content;
+ const links=[];
+ let article=match[2].replace(/<div class="digital-heading">([\s\S]*?<h2 data-en="([^"]*)">([^<]*)<\/h2>)/g,(all,head,en,ka)=>{
+  const id='matter-section-'+(links.length+1);
+  links.push({id,en,ka});
+  return '<div class="digital-heading" id="'+id+'">'+head;
+ });
+ if(!links.length)return content;
+ if(content.includes('<section class="digital-section dlg-service-process">')){
+  links.push({id:'matter-engagement',ka:'თანამშრომლობის ეტაპები',en:'How the engagement works'});
+  content=content.replace('<section class="digital-section dlg-service-process">','<section class="digital-section dlg-service-process" id="matter-engagement">');
+ }
+ if(content.includes('<section class="digital-section dlg-engagement-faq">')){
+  links.push({id:'matter-faq',ka:'ხშირად დასმული კითხვები',en:'Frequently asked questions'});
+  content=content.replace('<section class="digital-section dlg-engagement-faq">','<section class="digital-section dlg-engagement-faq" id="matter-faq">');
+ }
+ const rawContact=match[3].match(/href="([^"]+)" class="button button-primary"/)?.[1];
+ const contact=rawContact?.startsWith('/contact/')?rawContact:'/contact/';
+ const toc='<nav class="dlg-detail-contents" aria-label="გვერდის სარჩევი" data-en-aria="Page contents">'+t('ამ გვერდზე','On this page','h2')+'<ul>'+links.map(x=>'<li><a href="#'+x.id+'" data-en="'+x.en+'">'+x.ka+'</a></li>').join('')+'</ul></nav>';
+ const action='<div class="dlg-detail-action">'+t('განვიხილოთ თქვენი საკითხი','Discuss your matter','p')+'<a href="'+contact+'">'+t('კონსულტაციის მოთხოვნა','Request a consultation')+' <span aria-hidden="true">↗</span></a></div>';
+ const layout='<section class="'+match[1]+' dlg-detail-section"><div class="container service-layout dlg-detail-layout"><div class="dlg-detail-sidebar">'+toc+match[3]+'</div><article class="dlg-detail-article" aria-label="მომსახურების შესახებ" data-en-aria="About this service">'+article+action+'</article></div></section>';
+ content=content.replace(sectionPattern,()=>layout);
+ const slug=url.split('/').filter(Boolean).at(-1);
+ const photo=/fintech|crypto|finance|financial|payment|vasp/i.test(slug)?'financial-services':/georgia|international|cross-border|corporate/i.test(slug)?'international':/commerce|platform|consumer/i.test(slug)?'commerce':/startup|investor/i.test(slug)?'startups-investors':/legal-operations|ongoing|contract|automation|clm/i.test(slug)?'legal-teams':'technology';
+ const heroPattern=/<section class="digital-page-hero"><div class="container">([\s\S]*?)<\/div><\/section>/;
+ return content.replace(heroPattern,(_,inner)=>'<section class="digital-page-hero dlg-detail-hero" style="--dl-detail-photo:url(\'/assets/sectors/'+photo+'.jpg\')"><div class="container">'+inner+'<a class="dlg-detail-hero-action" href="'+contact+'">'+t('კონსულტაცია','Consultation')+' <span aria-hidden="true">↗</span></a></div></section>');
+}
 const serviceCard=(p,i=0)=>`<a class="practice-card" href="/services/${p.slug}/"><span class="mono">${labelText(String(i+1).padStart(2,'0')+' / '+p.code.split(' / ').at(-1))}</span>${text(p.name,'h3')}${text(p.summary)}<span class="card-arrow"><svg class="dlg-arrow-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>`;
 const solutionCard=s=>`<a class="solution-card" href="/solutions/${s.id}/">${text(s.question,'p','solution-question')}${text(s.name,'h3')}<svg class="dlg-arrow-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>`;
 const cta=`<section class="digital-cta" id="contact"><div class="container">${heading('CONTACT','დაგვიკავშირდით','Discuss your legal matter','მოგვწერეთ თქვენი სამართლებრივი საკითხის შესახებ.','Tell us about your legal matter.')}<div class="digital-actions">${btn('/contact/','კონტაქტი','Contact us')}${btn('mailto:digitallawgeorgia@gmail.com','ელფოსტა','Email us',true)}<a href="https://wa.me/995598451132" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></div></div></section>`;
@@ -76,7 +108,7 @@ export function buildDigitalPages({out,shell,card,rows}){
   if(url==='/solutions/')return {ka:'იურიდიული მომსახურება კონკრეტული ბიზნესსაჭიროებებისთვის — ხელშეკრულებები, AI-ის მართვა, პერსონალურ მონაცემთა დაცვა და ახალ ბაზარზე საქმიანობის დაწყება.',en:'Focused legal solutions for technology businesses: product reviews, contracts, AI governance, data protection and market entry.'};
   return {ka:title+' — Digital Law Georgia',en:en+' — Digital Law Georgia'};
  };
- const write=(url,title,en,content)=>{if(url==='/')return;const summary=pageSummary(url,title,en),metaTitle=seoTitles[url]||title,metaTitleEn=seoTitlesEn[url]||en;paths.push(url);fs.mkdirSync(out+url,{recursive:true});fs.writeFileSync(out+url+'index.html',shell({title:metaTitle,title_en:metaTitleEn,summary:summary.ka,summary_en:summary.en,url,content:`<main id="main" class="digital-site">${content}</main>`}).replace('<link rel="stylesheet" href="/firm.css?v=20261107-digital">','<link rel="stylesheet" href="/digital.css?v=20261106-editorial"><link rel="stylesheet" href="/firm.css?v=20261107-digital">').replace('</head>','<script type="module" src="/digital.mjs?v=20261126-enquiries"></script></head>'));};
+ const write=(url,title,en,content)=>{if(url==='/')return;content=detailComposition(url,content);const summary=pageSummary(url,title,en),metaTitle=seoTitles[url]||title,metaTitleEn=seoTitlesEn[url]||en;paths.push(url);fs.mkdirSync(out+url,{recursive:true});fs.writeFileSync(out+url+'index.html',shell({title:metaTitle,title_en:metaTitleEn,summary:summary.ka,summary_en:summary.en,url,content:`<main id="main" class="digital-site">${content}</main>`}).replace('<link rel="stylesheet" href="/firm.css?v=20261107-digital">','<link rel="stylesheet" href="/digital.css?v=20261106-editorial"><link rel="stylesheet" href="/firm.css?v=20261107-digital">').replace('</head>','<script type="module" src="/digital.mjs?v=20261126-enquiries"></script></head>'));};
  const engagementFaq=()=>`<section class="digital-section dlg-engagement-faq"><div class="container dlg-faq-layout"><div>${heading('ENGAGEMENT','ხშირად დასმული კითხვები','Frequently asked questions')}${t('თანამშრომლობის პირობები და პრაქტიკული ინფორმაცია.','Practical information about working with us.','p')}${btn('/fees/','ანაზღაურების პირობები','Engagement and fees',true)}</div><div class="dlg-faq-items">${[
  ['როგორ იწყება თანამშრომლობა?','How do we start working together?','პირველ შეხვედრაზე ვაზუსტებთ თქვენს საჭიროებას, მიზანსა და სამუშაოს შესაძლო ფარგლებს. ფასიანი სამუშაოს დაწყებამდე პირობებს წერილობით ვათანხმებთ.','At an introductory discussion we clarify your needs, objectives and potential scope. We agree terms in writing before paid work begins.'],
  ['როგორ განისაზღვრება მომსახურების საფასური?','How are fees agreed?','საკითხის მიხედვით შესაძლებელია ფიქსირებული, საათობრივი ან ყოველთვიური ანაზღაურება. საფასური და სამუშაოს ფარგლები წინასწარ შეთანხმდება.','Depending on the matter, fees may be fixed, hourly or monthly. Scope and fees are agreed in advance.'],
