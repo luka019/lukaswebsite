@@ -46,13 +46,16 @@
   controls.push({root,set});
   toggle.addEventListener('click',()=>{const open=panel.hidden;controls.forEach(c=>{if(c.root!==root)c.set(false);});set(open);});
   root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){e.preventDefault();e.stopPropagation();set(false,true);}});
-  document.addEventListener('pointerdown',e=>{if(!root.contains(e.target))set(false);});
-  root.addEventListener('focusout',e=>{if(e.relatedTarget&&!root.contains(e.relatedTarget))set(false);});
+  // Do not collapse an expanded mobile panel on pointerdown or on focus
+  // moving to another toggle: it would move the target before click fires.
+  const nav=root.closest('nav');
+  root.addEventListener('focusout',e=>{if(e.relatedTarget&&!(nav||root).contains(e.relatedTarget))set(false);});
   root.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));
   const route=location.pathname.replace(/^\/en(?=\/)/,'');
   const section=root.hasAttribute('data-dlg-practice-nav')?'/services/':'/advisory/';
   if(route.startsWith(section))main.setAttribute('aria-current','page');
  }
+ document.addEventListener('click',e=>{controls.forEach(c=>{if(!c.root.contains(e.target))c.set(false);});});
  const closeAll=()=>controls.forEach(c=>c.set(false));
  const menu=document.querySelector('.menu-btn,[data-menu-toggle]');
  if(menu)new MutationObserver(()=>{if(menu.getAttribute('aria-expanded')!=='true')closeAll();}).observe(menu,{attributes:true,attributeFilter:['aria-expanded']});

@@ -775,3 +775,9 @@ body.resource-page .digital-site .dlg-contact-page .dlg-contact-form{padding:cla
 }
 @media(max-width:600px){body:has(.masthead) #main>.hero .hero-photo::after{background:linear-gradient(180deg,#153347 0%,#153347f5 15%,#153347e6 44%,#15334788 62%,#15334708 88%)}body:has(.masthead) #expertise .dlg-expertise-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1100px){#dlg-readiness-prompt{display:none!important}}
+
+/* Mobile signature artwork remains recognisable below the readable copy. */
+@media(max-width:600px){
+ body:has(.masthead) #main>.hero .hero-inner{padding-bottom:112px}
+ body:has(.masthead) #main>.hero .hero-photo::after{background:linear-gradient(180deg,#153347 0%,#153347c9 20%,#15334735 48%,#15334708 77%)}
+}
