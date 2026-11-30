@@ -17,7 +17,7 @@ for(const [page,lang] of [[home,'ka'],[englishHome,'en']]){
  assert(page.includes('<html lang="'+lang+'"'),'Homepage language is not static');
  assert(page.includes('class="masthead"')&&page.includes('class="hero"'),'Approved masthead and hero missing');
  assert((page.match(/<h1\b/g)||[]).length===1,'One H1 required');
- assert((page.match(/class="practice-card"/g)||[]).length===6&&(page.match(/class="dlg-expertise-icon"/g)||[]).length===6,'Six editorial legal practice cards and icons required');
+ assert((page.match(/class="dlg-practice-tile"/g)||[]).length===6&&(page.match(/class="dlg-practice-tile-icon"/g)||[]).length===6,'Six editorial legal practice cards and icons required');
  assert(!page.includes('class="advisory-tabs"')&&!page.includes('id="advisory-heading"'),'Retired homepage AI module is still present');
 
  assert((page.match(/class="home-sector-link"/g)||[]).length===6,'Six visible sector routes required');
@@ -25,22 +25,22 @@ for(const [page,lang] of [[home,'ka'],[englishHome,'en']]){
  assert((page.match(/class="home-article-media"/g)||[]).length===3,'Three editorial insight images required');
  assert(page.includes('class="founder-credentials"')&&page.includes('class="dlg-home-firm-copy"')&&page.includes('class="dlg-home-founder-card"'),'Firm and founder must be clearly distinguished');
  assert(page.includes('class="dlg-expertise-grid"')&&!page.includes('class="dlg-practice-stage"')&&page.includes('class="hero-content"')&&!page.includes('class="dlg-hero-foot"'),'Signature hero and editorial expertise grid required');
- assert(page.includes('/dlg-atlas.css?v=20261127-preferred-finish-v4')&&page.includes('/dlg-legal-experience.css?v=20261130-audit10')&&page.includes('/dlg-legal-experience.js?v=20261130-audit10'),'Preferred identity and interactive assets required');
+ assert(page.includes('/dlg-atlas.css?v=20261127-preferred-finish-v4')&&page.includes('/dlg-legal-experience.css?v=20261130-editorial11')&&page.includes('/dlg-legal-experience.js?v=20261130-audit10'),'Preferred identity and interactive assets required');
  assert(page.includes('id="dlg-legal-finder"')&&page.includes('id="dlg-finder-title"')&&page.includes('class="dlg-brand-legal"')&&(page.match(/class="dlg-finder-result"/g)||[]).length===26,'Bilingual local legal finder and explicit law-firm identity required');
  assert(page.includes('dlg-home-firm-principles')&&page.includes('/dlg-polish.css?v=20261127-v1')&&page.includes('/dlg-polish.js?v=20261127-v1'),'Shared polish layer and firm approach missing');
  assert(page.includes('class="hero-photo"')&&page.includes('src="/assets/editorial/human-machine.webp"')&&page.includes('human-machine-small.webp 640w')&&page.includes('fetchpriority="high"'),'Responsive human and technology hero artwork required');
  assert(page.includes(lang==='ka'?'სპეციალიზებული იურიდიული ფირმა':'SPECIALIST LAW FIRM'),'Specialist positioning must be rendered');
- assert((page.match(/class="dlg-expertise-arrow"/g)||[]).length===6&&!page.includes('class="dlg-practice-entry"'),'Six direct-link editorial practice cards required');
+ assert((page.match(/class="dlg-practice-tile-arrow"/g)||[]).length===6&&!page.includes('class="dlg-practice-entry"'),'Six direct-link editorial practice cards required');
  assert(!/founder-hologram|founder-dialog|data-founder-open/.test(page),'Removed founder presentation is still present');
  assert((page.match(/class="article"/g)||[]).length===3,'Three featured research links required');
- assert(page.includes('class="matter-nav"')&&!page.includes('id="engagement"')&&!page.includes('class="engagement-steps"')&&page.includes('href="'+(lang==='en'?'/en':'')+'/how-we-work/"'),'Client entry points and approach link required; standalone engagement block removed');
+ assert(!page.includes('class="matter-nav"')&&page.includes('dlg-matter-finder')&&!page.includes('id="engagement"')&&!page.includes('class="engagement-steps"')&&page.includes('href="'+(lang==='en'?'/en':'')+'/how-we-work/"'),'Client entry points and approach link required; standalone engagement block removed');
  assert(page.includes('class="dlg-home-contact-actions"')&&!page.includes('id="enquiry-form"'),'Homepage must direct visitors to the dedicated contact flow');
  assert(!page.includes('/assets/editorial/architectural-interior.webp')&&!page.includes('/assets/editorial/legal-technology-workspace.webp'),'Synthetic office imagery must not appear on homepage');
  assert(page.includes('src="/assets/profile/founder-portrait.webp"'),'Authentic founder portrait required');
  assert(!page.includes('images.pexels.com')&&!page.includes('r0lodtw2w'),'No external preview or stock-image dependency');
  assert(page.includes('href="/" data-language-link="ka"')||page.includes('data-language-link="ka"'),'Georgian language link required');
  assert(page.includes('href="/en/"'),'Static English language link required');
- const ordered=['id="expertise"','id="featured-advisory"','id="business-tools"','id="about"','id="sectors"','id="georgia-business"','id="insights"','id="contact"'];assert(ordered.every((id,i)=>page.indexOf(id)>=0&&(!i||page.indexOf(ordered[i-1])<page.indexOf(id))),'Approved homepage order missing');
+ const ordered=['id="about"','id="expertise"','id="featured-advisory"','id="business-tools"','id="sectors"','id="georgia-business"','id="insights"','id="contact"'];assert(ordered.every((id,i)=>page.indexOf(id)>=0&&(!i||page.indexOf(ordered[i-1])<page.indexOf(id))),'Approved homepage order missing');
  assert(page.includes('href="https://arxiv.org/abs/2607.21345"'),'Research link missing');
  assert(page.includes('href="mailto:digitallawgeorgia@gmail.com"')&&page.includes('https://wa.me/995598451132'),'Contact links missing');
 }
@@ -228,7 +228,7 @@ for(const prefix of ['','en/']){
  assert((landing.match(/class="dlg-commercial-offer"/g)||[]).length===4,'Four distinct specialist advisory offers required');
  assert(landing.indexOf('id="business-tools"')>landing.indexOf('id="featured-advisory"')&&landing.indexOf('id="business-tools"')<landing.indexOf('id="georgia-business"'),'AI assessment must be contextual to advisory services');
  assert(landing.includes('class="dlg-assessment-feature dlg-assessment-inline"')&&!landing.includes('class="dlg-tool-consult"'),'Contextual assessment feature; no duplicate consultation block');
- assert(landing.includes('class="dlg-insight-subscribe"')&&landing.includes('id="dlg-readiness-prompt"')&&landing.includes('class="dlg-prompt-close"'),'Contextual news and dismissible prompt required');
+ assert(landing.includes('class="dlg-insight-subscribe"')&&!landing.includes('id="dlg-readiness-prompt"'),'Contextual news and dismissible prompt required');
  assert(landing.includes('href="'+base+'/business/georgia/"'),'International desk must remain discoverable');
  assert(assessment.includes('id="dlg-readiness-progress"')&&assessment.includes('id="dlg-readiness-back"')&&assessment.includes('id="dlg-readiness-next"')&&assessment.includes('id="dlg-readiness-finish"'),'Guided assessment navigation missing');
  assert((assessment.match(/class="dlg-readiness-choice"/g)||[]).length===32&&(assessment.match(/data-answer-count="/g)||[]).length===4,'Assessment answer options or result breakdown missing');
@@ -261,7 +261,7 @@ assert(home.includes('დაიწყეთ შეფასება')&&georgian
 assert(file('dlg-client-tools.js').includes('პასუხები: '),'Georgian live progress label missing');
 console.log('Georgian client-tool wording checks passed; '+total+' total assertions.');
 
-for(const prefix of ['','en/']){const landing=file(prefix+'index.html'),resources=file(prefix+'resources/index.html'),profile=file(prefix+'about/founder/index.html'),privacy=file(prefix+'privacy/index.html');assert(resources.includes('class="dlg-resource-research"')&&resources.includes('https://arxiv.org/abs/2607.21345'),'Verified research must be visible in resources');assert(profile.includes('class="dlg-profile-facts dlg-experience-facts"'),'Professional experience must be distinguishable from firm engagements');assert(privacy.includes(prefix?'session flag':'მიმდინარე სესიის განმავლობაში'),'Prompt storage disclosure missing');assert(!landing.includes('class="contact-form-disclosure"'),'Duplicate home form returned');}
+for(const prefix of ['','en/']){const landing=file(prefix+'index.html'),resources=file(prefix+'resources/index.html'),profile=file(prefix+'about/founder/index.html'),privacy=file(prefix+'privacy/index.html');assert(resources.includes('class="dlg-resource-research"')&&resources.includes('https://arxiv.org/abs/2607.21345'),'Verified research must be visible in resources');assert(profile.includes('class="dlg-profile-facts dlg-experience-facts"'),'Professional experience must be distinguishable from firm engagements');assert(!privacy.includes(prefix?'session flag':'მიმდინარე სესიის განმავლობაში'),'Retired prompt must not be described as active');assert(!landing.includes('class="contact-form-disclosure"'),'Duplicate home form returned');}
 console.log('Final editorial hierarchy and contact checks passed; '+total+' total assertions.');
 
 for(const prefix of ['','en/']){const landing=file(prefix+'index.html'),news=file(prefix+'resources/legal-updates/index.html'),assessment=file(prefix+'advisory/assessment/index.html');assert((landing.match(/class="dlg-georgia-card"/g)||[]).length===4&&(landing.match(/class="dlg-georgia-card-description"/g)||[]).length===4,'Four readable Georgian market-entry cards required');assert(landing.includes('class="dlg-news-actions"')&&landing.includes('href="'+(prefix?'/en':'')+'/resources/legal-updates/#rss-subscribe"'),'Clear update and RSS routes missing');assert(news.includes('id="rss-subscribe"')&&(news.match(/data-dlg-copy-feed="/g)||[]).length===2&&news.includes('class="dlg-update-cards"'),'News page needs publication list and both copyable feeds');assert(assessment.includes('id="dlg-readiness-save"')&&assessment.includes('id="dlg-readiness-save-status"'),'Local result download required');assert((landing.match(/data-dlg-finder-suggestion="/g)||[]).length===4,'Suggested legal searches missing');}
@@ -280,9 +280,9 @@ for(const prefix of ['','en/']){
   assert((page.match(/class="dlg-advisory-nav-item"/g)||[]).length===4,'Four direct service links required in header');
   for(const slug of ['contract-lifecycle-management','legal-ai-automation','ai-governance-implementation','digital-compliance'])assert(page.includes('href="'+base+'/advisory/'+slug+'/"'),'Missing advisory route '+slug);
  }
- assert((home.match(/class="dlg-prompt-service"/g)||[]).length===4,'First visit invitation must offer four services');
+ assert(!home.includes('class="dlg-prompt-service"'),'No automatic advisory popup');
  assert((home.match(/class="dlg-advisory-benefit"/g)||[]).length===4,'Advisory benefits must be clear');
- assert((home.match(/id="dlg-readiness-prompt"/g)||[]).length===1,'Only one first visit suggestion');
+ assert(!home.includes('id="dlg-readiness-prompt"'),'No intrusive first-visit suggestion');
 }
 assert(file('dlg-legal-experience.js').includes('[data-dlg-advisory-toggle]'),'Disclosure interaction missing');
 console.log('Advisory discovery and editorial service checks passed; '+total+' total assertions.');
@@ -308,7 +308,7 @@ for(const prefix of ['','en/']){
   assert((page.match(/class="dlg-practice-nav-item"/g)||[]).length===6,'Six distinct legal practice menu links required');
   for(const slug of ['ai','contracts','privacy-and-cybersecurity','digital-products-and-ip','fintech-and-financial-regulation','corporate-and-commercial'])assert(page.includes('href="'+base+'/services/'+slug+'/"'),'Practice menu route missing '+slug);
  }
- assert(home.indexOf('class="dlg-firm-trust"')<home.indexOf('id="expertise"')&&home.includes(prefix?'Founder’s legal experience':'დამფუძნებლის პროფესიული გამოცდილება'),'Founder credentials must be attributed and visible before services');
+ assert(!home.includes('class="dlg-firm-trust"')&&home.indexOf('id="about"')<home.indexOf('id="expertise"')&&home.includes('Queen Mary University of London')&&home.includes(prefix?'7 years':'7 წელი'),'Founder credentials must be integrated in the early firm introduction');
  assert(home.includes('class="primary" href="'+base+'/contact/"'),'Primary consultation CTA missing');
  for(const page of [contact,assessment,file(prefix+'services/contracts/index.html'),file(prefix+'services/corporate-and-commercial/index.html')])assert((page.match(/class="dlg-faq-item"/g)||[]).length===4,'Four accessible engagement FAQs required');
  assert(assessment.includes('class="dlg-service-process-grid"')&&assessment.includes('class="dlg-engagement-faq"')===false&&assessment.includes('digital-section dlg-engagement-faq'),'Advisory workflow and FAQ missing');
@@ -325,3 +325,6 @@ console.log('Visual audit follow-up, contrast, content and keyboard safeguards p
 
 assert(!file('dlg-legal-experience.js').includes("document.addEventListener('pointerdown'")&&file('dlg-legal-experience.js').includes("document.addEventListener('click'"),'Mobile disclosure must not move a target before click');
 console.log('Mobile disclosure switching regression guard passed; '+total+' total assertions.');
+
+for(const prefix of ['','en/']){const landing=file(prefix+'index.html');assert((landing.match(/class="dlg-practice-tile-topics"/g)||[]).length===6,'Every practice tile has concrete scope');assert(!landing.includes('id="client-matters"')&&!landing.includes('class="dlg-firm-trust"'),'Remove consecutive strips under hero');assert((landing.match(/class="dlg-founder-fact"/g)||[]).length===3,'Three verified founder credentials');assert(!landing.includes('dlg-resource-prompt.js?v='),'No automatic popup script on homepage');}
+console.log('Editorial homepage architecture, concrete service scope and no duplicated strips passed; '+total+' total assertions.');

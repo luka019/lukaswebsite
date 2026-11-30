@@ -45,18 +45,18 @@ try{
     check(await page.locator('.dlg-home-firm-copy').count()===1&&await page.locator('.dlg-home-founder-card').count()===1,'Firm-first homepage introduction missing');
     check(await page.locator('.dlg-home-firm-principles a').count()===3,'Firm approach links missing');
     check((await page.locator('.dlg-home-founder-card').evaluate(el=>el.getBoundingClientRect().width))<=width,'Founder introduction overflows');
-    check(await page.locator('.dlg-expertise-grid').count()===1&&await page.locator('.dlg-practice-entry').count()===0,'Editorial expertise grid required');
-    check(await page.locator('.dlg-expertise-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length)===(width>1000?3:width>600?2:1),'Expertise grid must reflow across desktop, tablet and mobile');
-    const practice=page.locator('#expertise .practice-card').nth(2);
+    check(await page.locator('.dlg-practice-gallery').count()===1&&await page.locator('.dlg-practice-entry').count()===0,'Editorial expertise grid required');
+    check(await page.locator('.dlg-practice-gallery').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length)===(width>1000?3:width>650?2:1),'Expertise grid must reflow across desktop, tablet and mobile');
+    const practice=page.locator('#expertise .dlg-practice-tile').nth(2);
     await practice.focus();check(await practice.evaluate(el=>document.activeElement===el),'Practice card keyboard focus missing');
     check(await practice.isVisible(),'Practice card should be directly visible');
-    check((await page.locator('.practice-card').count())===6,'Six practice cards missing');
+    check((await page.locator('.dlg-practice-tile').count())===6,'Six practice cards missing');
     const serviceRoutes=["/services/ai/","/services/privacy-and-cybersecurity/","/services/contracts/","/services/digital-products-and-ip/","/services/fintech-and-financial-regulation/","/services/corporate-and-commercial/"];
-    for(let i=0;i<serviceRoutes.length;i++)check(await page.locator('.practice-card').nth(i).getAttribute('href')===serviceRoutes[i],'Homepage direct route '+i);
+    for(let i=0;i<serviceRoutes.length;i++)check(await page.locator('.dlg-practice-tile').nth(i).getAttribute('href')===serviceRoutes[i],'Homepage direct route '+i);
     const heroPhoto=page.locator('.hero-photo img');
     check(await heroPhoto.count()===1,'Missing hero photograph');
-    const matterLinks=await page.locator('.matter-nav a').evaluateAll(links=>links.map(link=>link.getAttribute('href')));
-    check(JSON.stringify(matterLinks)===JSON.stringify(['/advisory/','/services/contracts/','/services/privacy-and-cybersecurity/','/business/georgia/']),'Client entry routes missing');
+    check(await page.locator('#client-matters,.dlg-firm-trust').count()===0,'No duplicated strips below hero');
+    check(await page.locator('.dlg-practice-head-actions .dlg-matter-finder').count()===1,'Finder belongs with legal practices');
     check(await page.locator('#engagement,.engagement-steps').count()===0,'Standalone engagement block should be absent');
     await heroPhoto.evaluate(image=>image.decode());
     check(await heroPhoto.evaluate(image=>getComputedStyle(image).objectFit==='cover'),'Hero artwork must fill the seamless composition');
@@ -66,7 +66,8 @@ try{
     check(articleColumns===(width>740?3:1),'Publication grid must reflow for mobile');
     check(await heroPhoto.evaluate(image=>image.naturalWidth>0&&image.getBoundingClientRect().width>0),'Hero photograph failed to render');
     check((await heroPhoto.getAttribute('alt')).length>20,'Hero photograph needs descriptive alt text');
-    check(await page.locator('.dlg-expertise-icon').count()===6,'Six editorial practice icons required');
+    check(await page.locator('.dlg-practice-tile-icon').count()===6,'Six editorial practice icons required');
+    check(await page.locator('.dlg-practice-tile').evaluateAll(cards=>cards.every(card=>{const children=[...card.children].map(el=>el.getBoundingClientRect());const box=card.getBoundingClientRect();return children.every((r,i)=>r.width>0&&r.height>0&&r.top>=box.top-1&&r.bottom<=box.bottom+1&&r.left>=box.left-1&&r.right<=box.right+1&&(!i||r.top>=children[i-1].bottom-1));})),'Practice card elements must never overlap or escape card bounds');
     check(await page.locator('#georgia-business .dlg-georgia-card-title').evaluateAll(els=>els.length===4&&els.every(e=>getComputedStyle(e).color==='rgb(25, 56, 76)'&&e.getBoundingClientRect().height>0)),'Georgia card text must be visible and dark');
     const finder=page.locator('#dlg-legal-finder');await page.locator('.dlg-matter-finder').click();
     check(await finder.isVisible(),'Legal finder must open');
@@ -85,12 +86,12 @@ try{
     if(width<=1100){await page.locator('.menu-btn').click();check(await page.locator('.nav').isVisible(),'Mobile navigation failed');await page.locator('.menu-btn').click();}
     check(await page.locator('#enquiry-form').count()===0,'No duplicate homepage enquiry form');
     const order=await page.evaluate(()=>Array.from(document.querySelectorAll('main #expertise,main #about,main #sectors,main #featured-advisory,main #business-tools,main #georgia-business,main #insights,main #contact')).map(x=>x.id));
-    check(JSON.stringify(order)===JSON.stringify(['expertise','featured-advisory','business-tools','about','sectors','georgia-business','insights','contact']),'Homepage hierarchy incorrect');
+    check(JSON.stringify(order)===JSON.stringify(['about','expertise','featured-advisory','business-tools','sectors','georgia-business','insights','contact']),'Homepage hierarchy incorrect');
     check(await page.locator('.dlg-home-contact-actions > a.primary').getAttribute('href')==='/contact/','Dedicated contact route missing');
     await page.locator('[data-language-link="en"]').click();await page.waitForURL(base+'/en/');
     check((await page.locator('html').getAttribute('lang'))==='en','English language link failed');
     check((await page.locator('h1').innerText()).replace(/\s+/g,' ').trim()==='Legal services for digital businesses.','English headline missing');
-    check(await page.locator('.matter-nav a').first().getAttribute('href')==='/en/advisory/','English advisory route failed');
+    check(await page.locator('.dlg-advisory-nav-root').getAttribute('href')==='/en/advisory/','English advisory route failed');
     await page.locator('.dlg-matter-finder').click();await page.locator('#dlg-finder-input').fill('VASP');check(await page.locator('.dlg-finder-result:visible a').getAttribute('href')==='/en/services/virtual-assets/','English legal search route failed');await page.keyboard.press('Escape');await page.locator('#dlg-legal-finder').waitFor({state:'hidden'});
     await page.locator('[data-language-link="ka"]').click();await page.waitForURL(base+'/');
     await overflow(page,width,'/');check(errors.length===0,'Page script errors '+errors.join('; '));
@@ -102,18 +103,7 @@ try{
     const page=await browser.newPage({viewport:{width,height:900}});
     const errors=[];page.on('pageerror',err=>errors.push(err.message));
     await page.goto(base+prefix+'/');
-    const prompt=page.locator('#dlg-readiness-prompt');
-    if(width>1100){
-    await prompt.waitFor({state:'visible',timeout:22000});
-    check(await prompt.locator('.dlg-prompt-service').count()===4,'Four first-visit service links required');
-    check(await prompt.locator('.dlg-tool-cta').getAttribute('href')===prefix+'/advisory/','Prompt directory link language mismatch');
-    check(await prompt.locator('.dlg-prompt-service').first().getAttribute('href')===prefix+'/advisory/contract-lifecycle-management/','Prompt CLM route incorrect');
-    await prompt.locator('.dlg-prompt-close').click();
-    check(await prompt.isHidden(),'Prompt must dismiss');
-    await page.reload();
-    await page.waitForTimeout(15500);
-    check(await prompt.isHidden(),'Prompt must not repeat within a session');
-    }else{check(await prompt.isHidden(),'Small-screen homepage must not display the suggestion');}
+    check(await page.locator('#dlg-readiness-prompt').count()===0,'No automatic advisory popup');
     if(width<=1100)await page.locator('.menu-btn').click();
     await page.locator('[data-dlg-practice-toggle]').click();
     check(await page.locator('#dlg-practice-nav-panel').isVisible(),'Legal practice navigation did not open');
@@ -213,7 +203,7 @@ try{
   await noJs.goto(base+'/en/',{waitUntil:'networkidle'});
   check((await noJs.locator('html').getAttribute('lang'))==='en','English no-JS HTML language failed');
   check((await noJs.locator('.hero h1').innerText()).replace(/\s+/g,' ').trim()==='Legal services for digital businesses.','English content requires JavaScript');
-  check((await noJs.locator('.practice-card').count())===6,'No-JS service directory incomplete');
+  check((await noJs.locator('.dlg-practice-tile').count())===6,'No-JS service directory incomplete');
   await noJs.goto(base+'/en/business/georgia/');
   await noJs.locator('[data-language-link="ka"]').click();
   await noJs.waitForURL(base+'/business/georgia/');
@@ -224,9 +214,9 @@ try{
   check(await reduced.locator('.dlg-home-founder-card').count()===1,'Reduced motion must preserve founder content');
   check(await reduced.evaluate(()=>document.getAnimations().length===0),'Reduced-motion page must not run entrance animations');
   check((await reduced.locator('.hero h1').isVisible()),'Reduced motion hides the hero');
-  check((await reduced.locator('.practice-card').count())===6,'Reduced motion hides services');
+  check((await reduced.locator('.dlg-practice-tile').count())===6,'Reduced motion hides services');
   check(await reduced.locator('.hero-photo img').isVisible(),'Reduced motion hides the hero photograph');
-  await reduced.locator('.matter-nav a').first().click();
+  await reduced.locator('#featured-advisory .dlg-advisory-all').click();
   await reduced.waitForURL(base+'/advisory/');
   check(await reduced.locator('.dlg-advisory-card').count()===4,'Advisory overview must render in reduced motion');
   check(await reduced.locator('.dlg-transformation-feature a[href="/advisory/legal-ai-transformation-assessment/"]').count()===1,'Transformation assessment feature missing');

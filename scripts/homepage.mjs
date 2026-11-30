@@ -37,30 +37,6 @@ const arrow = '<span aria-hidden="true">↗</span>';
 const link = (url, ka, en, cls = 'text-link') =>
   `<a class="${cls}" href="${url}">${tr(ka, en)} ${arrow}</a>`;
 
-function firmTrust(){
- return `<section class="dlg-firm-trust" aria-label="ფირმის სპეციალიზაცია და გამოცდილება" data-en-aria="Our specialism and experience"><div class="wrap dlg-firm-trust-grid"><div class="dlg-firm-trust-intro">${tr('სპეციალიზებული იურიდიული ფირმა','Specialist law firm','strong')}${tr('თბილისი · ქართულად და ინგლისურად','Tbilisi · Georgian and English','p')}</div><a href="/about/founder/">${tr('7 წელი','7 years','strong')}${tr('დამფუძნებლის პროფესიული გამოცდილება','Founder’s legal experience','span')}</a><a href="/about/founder/">${tr('ლონდონი','London','strong')}${tr('სპეციალიზებული იურიდიული განათლება','Specialist legal education','span')}</a><a href="/resources/">${tr('AI & Law','AI & Law','strong')}${tr('კვლევა და პროფესიული საქმიანობა','Research and legal practice','span')}</a></div></section>`;
-}
-
-function clientEntrances() {
-  const matters = [
-    ['/advisory/', 'AI-ის დანერგვა', 'Adopting AI', 'AI-ის გამოყენების წესები და სამართლებრივი რისკები', 'AI policies and legal risk assessment'],
-    ['/services/contracts/', 'ტექნოლოგიური ხელშეკრულებები', 'Technology contracts', 'SaaS, პროგრამული უზრუნველყოფა და კომერციული გარიგებები', 'SaaS, software and commercial transactions'],
-    ['/services/privacy-and-cybersecurity/', 'მონაცემთა დაცვა', 'Data protection', 'მონაცემთა დამუშავება, მიმწოდებლები და უსაფრთხოება', 'Data processing, vendors and security'],
-    ['/business/georgia/', 'საქმიანობა საქართველოში', 'Doing business in Georgia', 'კომპანიის დაფუძნება, რეგულაციები და ადგილობრივი მხარდაჭერა', 'Company setup, regulation and local counsel'],
-  ];
-  return `<nav class="matter-nav" id="client-matters" aria-label="თქვენი საკითხი" data-en-aria="Find advice for your matter">
-    <div class="wrap">
-      <div class="dlg-matter-intro"><p class="matter-heading">${tr('რაში დაგეხმარებით','Find the right advice')}</p>${finderTrigger('dlg-matter-finder','მოძებნეთ საკითხი','Search legal matters')}</div>
-      <div class="matter-nav-inner">
-      ${matters.map(([url,ka,en,descriptionKa,descriptionEn])=>`<a class="matter-link" href="${url}">
-        <div>${tr(ka,en,'strong')}</div>${arrow}
-      </a>`).join('')}
-      </div>
-    </div>
-  </nav>`;
-}
-
-
 const advisoryOutcomes={"contracts":["ერთიანი რეესტრი და ხელშეკრულებების ვადების კონტროლი.","A central repository and renewal tracking."],"corporate":["მოწესრიგებული პროცესები და ნაკლები ხელით შესასრულებელი სამუშაო.","Clear workflows and fewer manual tasks."],"ai":["დანერგვის გეგმა და AI-ის გამოყენების წესები.","An adoption roadmap and rules for AI use."],"privacy":["შიდა პოლიტიკა, პასუხისმგებლობები და სამოქმედო გეგმა.","Internal policies, accountable owners and an action plan."]};
 function featuredAdvisory() {
  const offers=[
@@ -95,13 +71,18 @@ const expertiseIcons={
  fintech:'<path d="M6 14 24 5l18 9H6Zm4 23h28M6 43h36M12 17v17m12-17v17m12-17v17"/><circle cx="24" cy="10" r="1" fill="currentColor" stroke="none"/>',
  corporate:'<rect x="19" y="4" width="10" height="10" rx="1"/><path d="M24 14v9M8 30v-7h32v7"/><rect x="3" y="30" width="10" height="10" rx="1"/><rect x="19" y="30" width="10" height="10" rx="1"/><rect x="35" y="30" width="10" height="10" rx="1"/><path d="M24 23v7"/>'
 };
-function homePractices() {
-  const cards=practiceGroups.map(group=>`<a class="practice-card" data-practice="${group.key}" href="${groupRoute(group)}">
-    <div class="dlg-expertise-card-top"><svg class="dlg-expertise-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${expertiseIcons[group.key]}</svg><span class="dlg-expertise-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></span></div>
-    <div class="dlg-expertise-card-body"><h3>${tr(group.name.ka,group.name.en)}</h3>${tr(shortPractice[group.key][0],shortPractice[group.key][1],'p')}</div>
-    <div class="dlg-expertise-card-foot">${tr('ვრცლად','Explore practice')}</div>
-  </a>`).join('');
-  return `<section class="section" id="expertise" aria-labelledby="expertise-title"><div class="wrap"><div class="section-head dlg-expertise-head"><div><h2 id="expertise-title">${tr('იურიდიული მომსახურება','Legal practice areas')}</h2>${tr('სამართლებრივი მხარდაჭერა ბიზნესის ყოველდღიური საქმიანობისა და განვითარებისთვის.','Specialist legal support for business operations and growth.','p','dlg-section-description')}</div>${link('/services/','ყველა მიმართულება','All practice areas')}</div><div class="dlg-expertise-grid">${cards}</div></div></section>`;
+
+const practiceTopics={
+ ai:[['AI-ის მარეგულირებელი მოთხოვნები','AI regulatory requirements'],['სამართლებრივი რისკების შეფასება','Legal risk assessment'],['AI-ის გამოყენების წესები და პოლიტიკა','AI use policies']],
+ privacy:[['პერსონალურ მონაცემთა დამუშავება','Personal data processing'],['კონფიდენციალურობის პოლიტიკა','Privacy policies'],['უსაფრთხოება და ინციდენტებზე რეაგირება','Security and incident response']],
+ contracts:[['SaaS და პროგრამული უზრუნველყოფა','SaaS and software agreements'],['ლიცენზირება და IT შესყიდვები','Licensing and IT procurement'],['ხელშეკრულებები და მოლაპარაკებები','Contracts and negotiations']],
+ products:[['ციფრული პროდუქტების გაშვება','Digital product launches'],['ელექტრონული კომერცია','E-commerce'],['ინტელექტუალური საკუთრების დაცვა','Intellectual property protection']],
+ fintech:[['საგადახდო მომსახურება','Payment services'],['ვირტუალური აქტივები','Virtual assets'],['მარეგულირებელი მოთხოვნების შეფასება','Regulatory assessments']],
+ corporate:[['კომპანიის დაფუძნება','Company formation'],['კომერციული გარიგებები და ინვესტიციები','Commercial transactions and investment'],['მუდმივი იურიდიული მომსახურება','Ongoing legal counsel']]
+};
+function homePractices(){
+ const cards=practiceGroups.map(group=>`<a class="dlg-practice-tile" data-practice="${group.key}" href="${groupRoute(group)}"><div class="dlg-practice-tile-top"><span class="dlg-practice-tile-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${expertiseIcons[group.key]}</svg></span><span class="dlg-practice-tile-arrow" aria-hidden="true">↗</span></div><h3 class="dlg-practice-tile-title">${tr(group.name.ka,group.name.en)}</h3><ul class="dlg-practice-tile-topics">${practiceTopics[group.key].map(([ka,en])=>tr(ka,en,'li')).join('')}</ul><span class="dlg-practice-tile-more">${tr('მომსახურების შესახებ','Explore practice area')}</span></a>`).join('');
+ return `<section class="section dlg-practice-showcase" id="expertise" aria-labelledby="expertise-title"><div class="wrap"><div class="section-head dlg-practice-section-head"><div>${tr('ჩვენი სპეციალიზაცია','OUR EXPERTISE','p','eyebrow')}<h2 id="expertise-title">${tr('იურიდიული მომსახურება','Legal practice areas')}</h2>${tr('სამართლებრივი მხარდაჭერა ბიზნესის ყოველდღიური საქმიანობისა და განვითარებისთვის.','Specialist legal support for business operations and growth.','p','dlg-section-description')}</div><div class="dlg-practice-head-actions">${finderTrigger('dlg-matter-finder','მომსახურების ძიება','Search services')}${link('/services/','ყველა მიმართულება','All practice areas')}</div></div><div class="dlg-practice-gallery">${cards}</div></div></section>`;
 }
 
 function audience() {
@@ -119,26 +100,37 @@ function audience() {
   </section>`;
 }
 
-function about() {
-  return `<section class="section practice-introduction" id="about" aria-labelledby="about-heading">
-    <div class="wrap home-founder-reference">
-      <div class="dlg-home-firm-copy">
-        ${tr('ჩვენ შესახებ','ABOUT THE FIRM','p','eyebrow')}
-        <h2 id="about-heading">${tr('Digital Law Georgia','Digital Law Georgia')}</h2>
-        ${tr('Digital Law Georgia ტექნოლოგიურ და კომერციულ სამართალში სპეციალიზებული იურიდიული ფირმაა. სამართლებრივ საკითხებს თქვენი ბიზნესის სპეციფიკისა და კომერციული მიზნების გათვალისწინებით ვაფასებთ.','Digital Law Georgia is a specialist technology and commercial law firm. We consider legal matters in the context of your business and commercial objectives.','p','dlg-home-firm-lead')}
-        <div class="inline-links">${link('/about/','ვრცლად ფირმის შესახებ','About the firm')}</div>
-        <div class="dlg-home-firm-principles" aria-label="ჩვენი მიდგომა" data-en-aria="Our approach">
-          <a href="/services/"><span class="dlg-firm-principle-index" aria-hidden="true">01</span>${tr('სპეციალიზებული ცოდნა','Specialist expertise','strong')}${arrow}</a>
-          <a href="/how-we-work/"><span class="dlg-firm-principle-index" aria-hidden="true">02</span>${tr('უშუალო თანამშრომლობა','Direct collaboration','strong')}${arrow}</a>
-          <a href="/fees/"><span class="dlg-firm-principle-index" aria-hidden="true">03</span>${tr('თანამშრომლობის მკაფიო პირობები','Clear engagement terms','strong')}${arrow}</a>
-        </div>
-      </div>
-      <div class="dlg-home-founder-card">
-        <figure class="founder-feature"><img src="/assets/profile/founder-portrait.webp" alt="ლუკა შახყულაშვილი" data-en-alt="Luka Shakhkulashvili" width="900" height="900" loading="lazy" decoding="async"></figure>
-        <div class="dlg-home-founder-copy">${tr('დამფუძნებელი','Founder','p','eyebrow')}<h3>${tr('ლუკა შახყულაშვილი','Luka Shakhkulashvili')}</h3>${tr('ტექნოლოგიური და კომერციული სამართლის იურისტი','Technology and commercial lawyer','p','founder-role')}<div class="founder-credentials">${tr('გამოცდილება კერძო და საჯარო სექტორში.','Legal experience in the private and public sectors.','p')}${tr('ტექნოლოგიური სამართლის მაგისტრი და AI-ის რეგულირების შესახებ კვლევის თანაავტორი.','Technology law LLM graduate and co-author of research on AI regulation.','p')}</div>${link('/about/founder/','პროფესიული პროფილი','Professional profile')}</div>
-      </div>
+
+function about(){
+ return `<section class="section dlg-editorial-introduction" id="about" aria-labelledby="about-heading">
+ <div class="wrap home-founder-reference">
+  <div class="dlg-home-firm-copy">
+   ${tr('Digital Law Georgia-ს შესახებ','ABOUT DIGITAL LAW GEORGIA','p','eyebrow')}
+   <h2 id="about-heading">${tr('ბიზნესის სამართლებრივი პარტნიორი','Your business law partner')}</h2>
+   ${tr('Digital Law Georgia ტექნოლოგიურ და კომერციულ სამართალში სპეციალიზებული იურიდიული ფირმაა. ქართულ და საერთაშორისო კომპანიებს ვუწევთ სამართლებრივ მხარდაჭერას კომერციული გარიგებების, ტექნოლოგიური პროექტებისა და რეგულირების საკითხებზე.','Digital Law Georgia is a specialist technology and commercial law firm. We advise Georgian and international companies on commercial transactions, technology projects and regulatory matters.','p','dlg-editorial-firm-lead')}
+   ${tr('იურიდიულ საკითხებს თქვენი ბიზნესის სპეციფიკის გათვალისწინებით ვაფასებთ. სამუშაოს დაწყებამდე ვათანხმებთ მის ფარგლებსა და პირობებს.','We assess legal issues in the context of your business and agree the scope and terms of each engagement before work begins.','p','dlg-editorial-firm-body')}
+   <div class="dlg-home-firm-principles" aria-label="ჩვენი მიდგომა" data-en-aria="Our approach">
+     <a href="/services/">${tr('სპეციალიზებული სამართლებრივი ცოდნა','Specialist legal knowledge','strong')}${arrow}</a>
+     <a href="/how-we-work/">${tr('უშუალო თანამშრომლობა','Direct collaboration','strong')}${arrow}</a>
+     <a href="/fees/">${tr('წინასწარ შეთანხმებული პირობები','Clear engagement terms','strong')}${arrow}</a>
+   </div>
+   <div class="dlg-editorial-intro-footer">${link('/about/','ფირმის შესახებ','About the firm')}${tr('თბილისი · ქართულად და ინგლისურად','Tbilisi · Georgian and English','span','dlg-editorial-location')}</div>
+  </div>
+  <aside class="dlg-home-founder-card" aria-label="დამფუძნებელი" data-en-aria="Founder">
+   <figure class="founder-feature"><img src="/assets/profile/founder-portrait.webp" alt="ლუკა შახყულაშვილი" data-en-alt="Luka Shakhkulashvili" width="900" height="900" loading="eager" decoding="async"></figure>
+   <div class="dlg-home-founder-copy">
+    ${tr('დამფუძნებელი','FOUNDER','p','eyebrow')}
+    <h3>${tr('ლუკა შახყულაშვილი','Luka Shakhkulashvili')}</h3>
+    ${tr('ტექნოლოგიური და კომერციული სამართლის იურისტი','Technology and commercial lawyer','p','founder-role')}
+    <div class="founder-credentials">
+     <div class="dlg-founder-fact"><strong>${tr('7 წელი','7 years')}</strong>${tr('პროფესიული გამოცდილება კერძო და საჯარო სექტორში','Legal experience in the private and public sectors','p')}</div>
+     <div class="dlg-founder-fact"><strong>Queen Mary University of London</strong>${tr('ტექნოლოგიების, მედიისა და ტელეკომუნიკაციების სამართლის მაგისტრი','LLM in Technology, Media and Telecommunications Law','p')}</div>
+     <div class="dlg-founder-fact"><strong>${tr('AI-ის რეგულირება','AI regulation')}</strong>${tr('ავტონომიური და აგენტური AI-ის რეგულირების შესახებ კვლევის თანაავტორი','Co-author of research on autonomous and agentic AI regulation','p')}</div>
     </div>
-  </section>`;
+    ${link('/about/founder/','სრული პროფესიული პროფილი','Full professional profile')}
+   </div>
+  </aside>
+ </div></section>`;
 }
 
 function insights(rows) {
@@ -164,8 +156,7 @@ function insights(rows) {
 }
 
 export function renderHomepage(source, rows) {
-  return source.replace('<!-- home-trust -->',firmTrust()).replace('<!-- home-entrances -->', clientEntrances())
-    .replace('<!-- home-practices -->', homePractices())
+  return source.replace('<!-- home-practices -->', homePractices())
     .replace('<!-- international-feature -->', internationalFeature())
     .replace('<!-- home-sectors -->', audience())
     .replace('<!-- home-founder -->', about())
